@@ -1,0 +1,21 @@
+/* ==========================================================================
+   AzureFit — js/main.js
+   Entry point loaded by every page. Starts the shared features, then the ones
+   a page needs (modules detect their own markup and do nothing if it is
+   absent).
+   ========================================================================== */
+
+import { initMediaFallback } from "./utils.js";
+import { initNav } from "./nav.js";
+import { initCart } from "./cart.js";
+import { initFeatured, initProductsPage } from "./products.js";
+import { initAccordions } from "./accordion.js";
+import { initForms } from "./form-validation.js";
+
+initMediaFallback();
+initNav();
+initAccordions();
+initForms();
+initCart();
+initFeatured();
+initProductsPage();
