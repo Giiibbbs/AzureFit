@@ -46,6 +46,11 @@ export const plural = (n, one, many) => (n === 1 ? one : many);
  */
 export function initMediaFallback() {
   const drop = (img) => {
+    // Optional art (like the hero cutout) simply disappears when it is missing.
+    if (img.hasAttribute("data-optional")) {
+      img.remove();
+      return;
+    }
     const frame = img.closest(".media");
     if (!frame) return;
     img.remove();
@@ -57,7 +62,7 @@ export function initMediaFallback() {
   }, true);
 
   // Images that already failed before this script ran.
-  document.querySelectorAll(".media > img").forEach((img) => {
+  document.querySelectorAll(".media > img, img[data-optional]").forEach((img) => {
     if (img.complete && img.naturalWidth === 0) drop(img);
   });
 }

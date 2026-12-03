@@ -230,7 +230,7 @@ function buildDrawer() {
   overlay.addEventListener("click", closeCart);
 
   drawer = document.createElement("aside");
-  drawer.className = "cart-drawer";
+  drawer.className = "cart-drawer surface-light"; // light sheet over the dark page
   drawer.id = "cart-drawer";
   drawer.setAttribute("role", "dialog");
   drawer.setAttribute("aria-modal", "true");

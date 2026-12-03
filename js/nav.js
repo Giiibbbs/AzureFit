@@ -8,6 +8,41 @@
 export function initNav() {
   initMegaMenu();
   initMobileNav();
+  initPillNav();
+}
+
+/* ---- Floating pill nav -------------------------------------------------------
+   Hidden at the top of the page (the header is already there). After the
+   visitor scrolls a little it rises into view as a quick shop and cart bar.
+   While hidden it is `inert`, so it cannot take keyboard focus. */
+function initPillNav() {
+  const pill = document.querySelector("[data-pill]");
+  if (!pill) return;
+
+  const SHOW_AFTER = 320; // px scrolled
+  let visible = false;
+  let queued = false;
+
+  pill.inert = true;
+
+  const update = () => {
+    queued = false;
+    const shouldShow = window.scrollY > SHOW_AFTER;
+    if (shouldShow === visible) return;
+    visible = shouldShow;
+    pill.classList.toggle("is-visible", visible);
+    pill.inert = !visible;
+  };
+
+  // One check per frame, however fast the page scrolls.
+  window.addEventListener("scroll", () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+
+  update();
 }
 
 /* ---- Mega-menu --------------------------------------------------------------- */
