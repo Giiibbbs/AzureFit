@@ -1,0 +1,209 @@
+/* ==========================================================================
+   AzureFit — pages/home.css
+   Hero, category tiles, shop-the-looks grid, reviews, newsletter.
+   ========================================================================== */
+
+/* ---- Hero ---------------------------------------------------------------- */
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: calc(100svh - var(--header-h) - var(--announce-h));
+  min-height: max(30rem, calc(100svh - var(--header-h) - var(--announce-h)));
+  color: var(--c-white);
+  isolation: isolate;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  aspect-ratio: auto;
+}
+
+/* Darkens the lower half so white type reads over any photograph. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(8, 40, 80, 0.7), rgba(8, 40, 80, 0) 65%);
+}
+
+.hero .media::before { width: 30%; right: 10%; top: 10%; }
+
+.hero__content {
+  padding-block: var(--space-8) var(--space-7);
+}
+
+.hero__title {
+  max-width: 14ch;
+  margin-block: var(--space-3) var(--space-4);
+  font-size: var(--fs-display);
+}
+
+.hero__text { max-width: 32rem; margin-bottom: var(--space-5); font-size: var(--fs-lg); }
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* One-time entrance on load: each piece rises in turn (order set by data-enter). */
+[data-enter="1"] { --i: 1; }
+[data-enter="2"] { --i: 2; }
+[data-enter="3"] { --i: 3; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero [data-enter] {
+  animation: rise 700ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* ---- Category tiles ------------------------------------------------------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  list-style: none;
+  padding: 0;
+}
+
+.tiles > li:last-child { grid-column: 1 / -1; }
+.tiles > li:last-child .media { --ratio: 16 / 9; }
+
+@media (min-width: 64rem) {
+  .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tiles > li:last-child { grid-column: auto; }
+  .tiles > li:last-child .media { --ratio: 3 / 4; }
+}
+
+/* A tile is one big link: photo plus a label at the bottom. */
+.tile {
+  position: relative;
+  display: block;
+  color: var(--c-white);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.tile::after,
+.look::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to top, rgba(8, 40, 80, 0.65), rgba(8, 40, 80, 0) 55%);
+  pointer-events: none;
+}
+
+.tile__label,
+.look__label {
+  position: absolute;
+  z-index: 3;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.tile__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.tile .icon { transition: transform var(--dur-fast) var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .icon,
+  .look:hover .icon { transform: translateX(4px); }
+}
+
+/* ---- Shop the looks --------------------------------------------------------- */
+.looks {
+  display: grid;
+  gap: var(--grid-gap);
+  list-style: none;
+  padding: 0;
+}
+
+.look {
+  position: relative;
+  display: block;
+  height: 100%;
+  color: var(--c-white);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.look .media { height: 100%; min-height: 100%; }
+
+.look__name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.look__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .looks { grid-template-columns: 1fr 1fr; }
+  .looks > li:first-child { grid-row: span 2; }
+}
+
+/* ---- Reviews --------------------------------------------------------------- */
+.reviews {
+  display: grid;
+  gap: var(--grid-gap);
+  list-style: none;
+  padding: 0;
+}
+
+@media (min-width: 48rem) { .reviews { grid-template-columns: repeat(3, 1fr); } }
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-6);
+  background: var(--c-white);
+}
+
+.review__stars { display: flex; gap: 2px; color: var(--c-azure-600); }
+.review__stars .icon { width: 1rem; height: 1rem; }
+.review__quote { font-size: var(--fs-lg); line-height: 1.45; }
+.review__author { margin-top: auto; font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.review__author span { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--c-muted); }
+
+/* ---- Newsletter -------------------------------------------------------------- */
+.newsletter {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.newsletter .lede { margin-top: var(--space-4); }
+.newsletter__form { display: grid; gap: var(--space-3); align-content: start; }
+.newsletter__row { display: grid; gap: var(--space-3); }
+.newsletter__fine { font-size: var(--fs-sm); color: var(--c-muted); }
+
+@media (min-width: 48rem) {
+  .newsletter { grid-template-columns: 1fr 1fr; align-items: end; }
+  .newsletter__row { grid-template-columns: 1fr auto; align-items: start; }
+}
