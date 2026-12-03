@@ -46,11 +46,17 @@ export function initForms() {
     form.noValidate = true; // we show our own, accessible messages
     const fields = [...form.querySelectorAll("input, select, textarea")].filter((f) => f.type !== "hidden");
 
-    // Validate when leaving a field; re-check live once it has an error.
+    // A field is only judged on blur once the user has typed in it, so tabbing
+    // past an untouched field stays quiet. Submit always checks everything.
+    const touched = new WeakSet();
     fields.forEach((field) => {
-      field.addEventListener("blur", () => validateField(field));
       field.addEventListener("input", () => {
+        touched.add(field);
         if (field.getAttribute("aria-invalid") === "true") validateField(field);
+      });
+      field.addEventListener("change", () => touched.add(field)); // select menus
+      field.addEventListener("blur", () => {
+        if (touched.has(field)) validateField(field);
       });
     });
 

@@ -17,7 +17,7 @@ let view = "cart"; // "cart" or "demo" (post-checkout message)
 let lastFocus = null; // element to return focus to when the drawer closes
 
 // Drawer elements (created in initCart).
-let drawer, overlay, body, foot, live, titleCount;
+let drawer, overlay, body, foot, live, titleCount, closeBtn;
 
 /* ---- Storage ----------------------------------------------------------------- */
 function readStorage() {
@@ -82,7 +82,7 @@ export function openCart() {
   drawer.inert = false;
   pageRegions().forEach((el) => (el.inert = true));
   document.body.classList.add("is-locked");
-  body.focus({ preventScroll: true });
+  closeBtn.focus({ preventScroll: true }); // a visible, named control; the dialog title is announced
 }
 
 export function closeCart() {
@@ -256,7 +256,8 @@ function buildDrawer() {
   live = drawer.querySelector("[data-cart-live]");
   titleCount = drawer.querySelector("[data-title-count]");
 
-  drawer.querySelector("[data-cart-close]").addEventListener("click", closeCart);
+  closeBtn = drawer.querySelector("[data-cart-close]");
+  closeBtn.addEventListener("click", closeCart);
 
   // One delegated listener handles every button inside the drawer.
   drawer.addEventListener("click", (e) => {
