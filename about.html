@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | AzureFit</title>
   <meta name="description" content="AzureFit makes everyday athleisure in azure and sand: simple shapes, soft structure and fabrics that last.">
-  <meta name="theme-color" content="#0a5bb5">
+  <meta name="theme-color" content="#030a17">
   <meta property="og:title" content="About | AzureFit">
   <meta property="og:description" content="AzureFit makes everyday athleisure in azure and sand: simple shapes, soft structure and fabrics that last.">
   <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/buttons.css">
   <link rel="stylesheet" href="css/components/media.css">
@@ -102,11 +102,9 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="about-intro" aria-labelledby="about-title">
-    <div class="wrap">
-      <h1 id="about-title">Built to move. Made to keep.</h1>
-      <p class="lede">AzureFit makes everyday athleisure in azure and sand: simple shapes, soft structure and fabrics that look good after a hundred washes.</p>
-    </div>
+  <section class="wrap about-intro" aria-labelledby="about-title">
+    <h1 id="about-title">Built to move. Made to keep.</h1>
+    <p class="lede">AzureFit makes everyday athleisure in azure and sand: simple shapes, soft structure and fabrics that look good after a hundred washes.</p>
   </section>
 
   <div class="wrap">
@@ -125,7 +123,7 @@
     </div>
   </section>
 
-  <section class="section section--sand" aria-labelledby="values-title">
+  <section class="section" aria-labelledby="values-title">
     <div class="wrap">
       <div class="section__head"><h2 id="values-title">What we hold to</h2></div>
       <ol class="values reset-list">
@@ -136,19 +134,21 @@
     </div>
   </section>
 
-  <section class="section cta-band" aria-labelledby="cta-title">
+  <section class="section" aria-labelledby="cta-title">
     <div class="wrap">
-      <h2 id="cta-title">See what is new</h2>
-      <a class="btn btn--primary" href="products.html?sort=newest">Shop new arrivals <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></a>
+      <div class="cta-panel">
+        <h2 id="cta-title">See what is new</h2>
+        <a class="btn btn--light" href="products.html?sort=newest">Shop new arrivals <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer on-dark">
+<footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <a class="logo" href="index.html" aria-label="AzureFit, home">AZURE<span>FIT</span></a>
+        <p class="site-footer__tagline">Made for the open air</p>
         <p>Athleisure in azure and sand, cut for movement and made to be worn for years.</p>
       </div>
       <nav aria-label="Shop links">
@@ -184,6 +184,19 @@
       <p>Demo store: no payments are taken.</p>
     </div>
   </div>
+  <div class="site-footer__wordmark wordmark" aria-hidden="true">AZUREFIT</div>
 </footer>
+
+<nav class="pill-nav" aria-label="Quick navigation" data-pill inert>
+  <a class="pill-nav__mark" href="index.html" aria-label="AzureFit, home">AF</a>
+  <a href="products.html">Shop</a>
+  <a href="index.html#looks">Looks</a>
+  <a class="hide-md" href="about.html">About</a>
+  <a class="hide-md" href="contact.html">Contact</a>
+  <button type="button" class="pill-nav__cart" data-cart-open aria-haspopup="dialog" aria-label="Open cart, 0 items">
+    <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#bag"></use></svg>
+    <span class="cart-btn__count" data-cart-count hidden>0</span>
+  </button>
+</nav>
 </body>
 </html>

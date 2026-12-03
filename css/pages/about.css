@@ -1,11 +1,20 @@
 /* ==========================================================================
    AzureFit — pages/about.css
-   Statement intro, story split, values, closing call to action.
+   Statement intro, wide photo, story split, values, closing azure panel.
    ========================================================================== */
 
-.about-intro { padding-block: var(--space-8) var(--space-7); }
-.about-intro h1 { max-width: 12ch; font-size: var(--fs-display); }
-.about-intro .lede { margin-top: var(--space-5); color: var(--c-muted); }
+.about-intro {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-8) var(--space-7);
+}
+
+.about-intro h1 { font-size: clamp(3.5rem, 1.5rem + 9vw, 10rem); }
+.about-intro .lede { color: var(--text-muted); }
+
+@media (min-width: 64rem) {
+  .about-intro { grid-template-columns: 1.8fr 1fr; align-items: end; gap: var(--space-8); }
+}
 
 .story {
   display: grid;
@@ -13,12 +22,11 @@
   align-items: center;
 }
 
-.story__text { display: grid; gap: var(--space-4); max-width: 34rem; }
-.story__text p { color: var(--c-muted); }
+.story__text { display: grid; gap: var(--space-4); max-width: 38rem; }
+.story__text p { color: var(--text-muted); font-size: var(--fs-lg); }
 
 @media (min-width: 48rem) {
   .story { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
-  .story--flip .story__media { order: 2; }
 }
 
 .values {
@@ -28,12 +36,23 @@
   padding: 0;
 }
 
-.value { padding-top: var(--space-4); border-top: 1px solid var(--c-ink); }
+.value { padding-top: var(--space-4); border-top: 1px solid var(--text); }
 
 .value h3 { margin-bottom: var(--space-2); text-transform: uppercase; letter-spacing: 0.04em; }
-.value p { color: var(--c-muted); }
+.value p { color: var(--text-muted); }
 
 @media (min-width: 48rem) { .values { grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); } }
 
-.cta-band { text-align: center; }
-.cta-band h2 { max-width: 14ch; margin: var(--space-3) auto var(--space-5); }
+/* Closing call to action: an azure panel with a giant heading. */
+.cta-panel {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+  padding: clamp(2rem, 6vw, 6rem);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(60% 90% at 90% 0%, color-mix(in srgb, var(--c-azure-300) 40%, transparent), transparent 70%),
+    linear-gradient(135deg, var(--c-azure-600), var(--c-azure-700) 55%, var(--c-night-800));
+}
+
+.cta-panel h2 { max-width: 11ch; font-size: clamp(3rem, 1.4rem + 7vw, 8rem); }
