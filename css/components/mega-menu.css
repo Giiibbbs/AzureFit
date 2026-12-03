@@ -1,0 +1,84 @@
+/* ==========================================================================
+   AzureFit — components/mega-menu.css
+   Shop mega-menu. Opens on hover (mouse), click, Enter/Space. Esc closes.
+   The panel sits inside the nav <li> so hover stays continuous, and is
+   positioned against the sticky header so it spans the full width.
+   ========================================================================== */
+
+.mega {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  padding-block: var(--space-6) var(--space-7);
+  background: var(--c-white);
+  border-bottom: 1px solid var(--c-line);
+  box-shadow: 0 24px 40px -30px rgba(19, 26, 34, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out),
+              visibility 0s linear var(--dur-fast);
+}
+
+.mega.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.mega__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 1.2fr;
+  gap: var(--space-6);
+}
+
+.mega__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.mega__list { display: grid; }
+
+.mega__list a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--c-ink);
+  transition: color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mega__list a:hover { color: var(--c-azure-600); transform: translateX(4px); }
+}
+
+/* Image tiles inside the menu. */
+.mega__tile {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: var(--c-white);
+}
+
+.mega__tile-label {
+  position: absolute;
+  z-index: 2;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.mega__tile .media::before { opacity: 0.7; }
