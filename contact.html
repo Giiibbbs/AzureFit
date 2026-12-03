@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | AzureFit</title>
+  <meta name="description" content="Questions about sizing, orders or returns? Contact AzureFit or read our FAQ.">
+  <meta name="theme-color" content="#0a5bb5">
+  <meta property="og:title" content="Contact | AzureFit">
+  <meta property="og:description" content="Questions about sizing, orders or returns? Contact AzureFit or read our FAQ.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages/contact.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="announce"><p>Free shipping over ₱2,500 <span class="hide-sm">· 14-day returns</span></p></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap">
+    <div class="site-header__left">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#menu"></use></svg></button>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li>
+            <button type="button" class="nav__link" data-mega-trigger aria-expanded="false" aria-controls="mega-shop">Shop <svg class="icon nav__chevron" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron"></use></svg></button>
+            <div class="mega" id="mega-shop" inert>
+              <div class="wrap mega__grid">
+                <div>
+                  <p class="mega__title">Shop by category</p>
+                  <ul class="reset-list mega__list">
+                    <li><a href="products.html?category=tops">Tops</a></li>
+                    <li><a href="products.html?category=bottoms">Bottoms</a></li>
+                    <li><a href="products.html?category=outerwear">Outerwear</a></li>
+                    <li><a href="products.html?category=sets">Sets</a></li>
+                    <li><a href="products.html?category=accessories">Accessories</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="mega__title">Explore</p>
+                  <ul class="reset-list mega__list">
+                    <li><a href="products.html">All products</a></li>
+                    <li><a href="products.html?sort=newest">New arrivals</a></li>
+                    <li><a href="index.html#looks">The looks</a></li>
+                    <li><a href="about.html">Our story</a></li>
+                  </ul>
+                </div>
+                <a class="mega__tile zoom-on-hover" href="products.html?category=sets">
+                  <div class="media ratio-4x5" data-tone="azure"><img src="assets/images/menu/menu-sets.jpg" alt="" width="800" height="1000" loading="lazy"></div>
+                  <span class="mega__tile-label">Sets</span>
+                </a>
+                <a class="mega__tile zoom-on-hover" href="products.html?category=outerwear">
+                  <div class="media ratio-4x5" data-tone="sand"><img src="assets/images/menu/menu-outerwear.jpg" alt="" width="800" height="1000" loading="lazy"></div>
+                  <span class="mega__tile-label">Outerwear</span>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav__link" href="index.html#looks">Looks</a></li>
+          <li><a class="nav__link" href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <a class="logo" href="index.html" aria-label="AzureFit, home">AZURE<span>FIT</span></a>
+    <div class="site-header__right">
+      <a class="nav__link site-header__contact" href="contact.html" aria-current="page">Contact</a>
+      <button type="button" class="icon-btn cart-btn" data-cart-open aria-haspopup="dialog" aria-label="Open cart, 0 items">
+        <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#bag"></use></svg>
+        <span class="cart-btn__count" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" inert>
+    <div class="mobile-nav__group">
+      <p class="mobile-nav__title">Shop</p>
+      <a href="products.html">All products</a>
+      <a href="products.html?category=tops">Tops</a>
+      <a href="products.html?category=bottoms">Bottoms</a>
+      <a href="products.html?category=outerwear">Outerwear</a>
+      <a href="products.html?category=sets">Sets</a>
+      <a href="products.html?category=accessories">Accessories</a>
+    </div>
+    <div class="mobile-nav__group">
+      <a href="index.html#looks">Looks</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <div class="contact-head">
+      <p class="eyebrow">Contact</p>
+      <h1>Talk to us</h1>
+      <p class="lede">Questions about sizing, an order or a return? Send a message and we will reply within one business day.</p>
+    </div>
+
+    <div class="contact-layout">
+      <dl class="contact-info">
+        <div><dt>Email</dt><dd><a class="link-draw" href="mailto:hello@azurefit.example">hello@azurefit.example</a></dd></div>
+        <div><dt>Hours</dt><dd data-assumed>Monday to Friday, 9:00 to 18:00 (PHT)</dd></div>
+        <div><dt>Reply time</dt><dd data-assumed>Within one business day</dd></div>
+      </dl>
+
+      <div>
+        <form class="contact-form" id="contact-form" data-validate novalidate>
+          <div class="contact-form__row">
+            <div class="field">
+              <label for="c-name">Full name</label>
+              <input id="c-name" name="name" type="text" required autocomplete="name" data-label="Full name" aria-describedby="c-name-error">
+              <p class="field__error" id="c-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" required autocomplete="email" data-label="Email" aria-describedby="c-email-error">
+              <p class="field__error" id="c-email-error"></p>
+            </div>
+          </div>
+          <div class="contact-form__row">
+            <div class="field">
+              <label for="c-topic">Topic</label>
+              <select id="c-topic" name="topic" required data-label="a topic" aria-describedby="c-topic-error">
+                <option value="">Choose a topic</option>
+                <option>Order help</option>
+                <option>Sizing and fit</option>
+                <option>Returns and exchanges</option>
+                <option>Press and partnerships</option>
+                <option>Something else</option>
+              </select>
+              <p class="field__error" id="c-topic-error"></p>
+            </div>
+            <div class="field">
+              <label for="c-order">Order number <span class="field__hint">(optional)</span></label>
+              <input id="c-order" name="order" type="text" autocomplete="off" aria-describedby="c-order-error">
+              <p class="field__error" id="c-order-error"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" required minlength="10" data-label="Message" aria-describedby="c-message-error"></textarea>
+            <p class="field__error" id="c-message-error"></p>
+          </div>
+          <button class="btn btn--primary btn--start" type="submit">Send message <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></button>
+        </form>
+        <div class="form-success" data-success-for="contact-form" tabindex="-1" role="status" hidden>
+          <p class="form-success__title">Thanks, we have your message.</p>
+          <p>This is a demo form, so nothing was actually sent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--sand faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-layout">
+      <div class="faq-head">
+        <h2 id="faq-title">Frequently asked</h2>
+        <p class="muted">Can't find your answer? Use the form above.</p>
+      </div>
+      <div class="accordion" data-accordion>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button type="button" class="accordion__trigger" id="faq-delivery-btn" data-id="faq-delivery" aria-expanded="false" aria-controls="faq-delivery">How long does delivery take? <svg class="icon accordion__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus"></use></svg></button>
+          </h3>
+          <div class="accordion__panel" id="faq-delivery" role="region" aria-labelledby="faq-delivery-btn"><div class="accordion__inner"><p>Orders ship within two business days. Metro Manila deliveries usually arrive in two to four days, and the rest of the Philippines in four to eight.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button type="button" class="accordion__trigger" id="faq-returns-btn" data-id="faq-returns" aria-expanded="false" aria-controls="faq-returns">What is your return policy? <svg class="icon accordion__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus"></use></svg></button>
+          </h3>
+          <div class="accordion__panel" id="faq-returns" role="region" aria-labelledby="faq-returns-btn"><div class="accordion__inner"><p>Unworn items with tags can be returned within 14 days for an exchange or store credit. Use the form above with your order number and we will send the details.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button type="button" class="accordion__trigger" id="faq-sizing-btn" data-id="faq-sizing" aria-expanded="false" aria-controls="faq-sizing">How do I find my size? <svg class="icon accordion__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus"></use></svg></button>
+          </h3>
+          <div class="accordion__panel" id="faq-sizing" role="region" aria-labelledby="faq-sizing-btn"><div class="accordion__inner"><p>Each piece is offered in XS to XL. If you are between sizes, size up for a relaxed fit or down for a closer one. Message us your height and usual size and we will help.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button type="button" class="accordion__trigger" id="faq-changes-btn" data-id="faq-changes" aria-expanded="false" aria-controls="faq-changes">Can I change or cancel my order? <svg class="icon accordion__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus"></use></svg></button>
+          </h3>
+          <div class="accordion__panel" id="faq-changes" role="region" aria-labelledby="faq-changes-btn"><div class="accordion__inner"><p>Yes, within two hours of ordering. Contact us with your order number and we will update it before it ships.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button type="button" class="accordion__trigger" id="faq-care-btn" data-id="faq-care" aria-expanded="false" aria-controls="faq-care">How do I care for my pieces? <svg class="icon accordion__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus"></use></svg></button>
+          </h3>
+          <div class="accordion__panel" id="faq-care" role="region" aria-labelledby="faq-care-btn"><div class="accordion__inner"><p>Wash cold with like colors, then hang or tumble dry low. Skip fabric softener to keep the stretch recovery.</p></div></div>
+        </div>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button type="button" class="accordion__trigger" id="faq-intl-btn" data-id="faq-intl" aria-expanded="false" aria-controls="faq-intl">Do you ship internationally? <svg class="icon accordion__icon" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#plus"></use></svg></button>
+          </h3>
+          <div class="accordion__panel" id="faq-intl" role="region" aria-labelledby="faq-intl-btn"><div class="accordion__inner"><p>Not yet. We currently deliver within the Philippines only.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="logo" href="index.html" aria-label="AzureFit, home">AZURE<span>FIT</span></a>
+        <p>Athleisure in azure and sand, cut for movement and made to be worn for years.</p>
+      </div>
+      <nav aria-label="Shop links">
+        <h2 class="site-footer__title">Shop</h2>
+        <ul class="reset-list site-footer__list">
+          <li><a href="products.html">All products</a></li>
+          <li><a href="products.html?category=tops">Tops</a></li>
+          <li><a href="products.html?category=bottoms">Bottoms</a></li>
+          <li><a href="products.html?category=outerwear">Outerwear</a></li>
+          <li><a href="products.html?category=sets">Sets</a></li>
+          <li><a href="products.html?category=accessories">Accessories</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company links">
+        <h2 class="site-footer__title">Company</h2>
+        <ul class="reset-list site-footer__list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html#looks">The looks</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help links">
+        <h2 class="site-footer__title">Help</h2>
+        <ul class="reset-list site-footer__list">
+          <li><a href="contact.html#faq">FAQ</a></li>
+          <li><a href="contact.html#faq-returns">Returns</a></li>
+          <li><a href="contact.html#faq-delivery">Delivery</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <p>© 2026 AzureFit. All rights reserved.</p>
+      <p>Demo store: no payments are taken.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

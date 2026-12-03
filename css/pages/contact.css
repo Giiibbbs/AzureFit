@@ -1,0 +1,38 @@
+/* ==========================================================================
+   AzureFit — pages/contact.css
+   Contact details beside the validated form, then the FAQ.
+   ========================================================================== */
+
+.contact-head { padding-block: var(--space-8) var(--space-6); }
+.contact-head h1 { margin-top: var(--space-2); }
+
+.contact-layout {
+  display: grid;
+  gap: var(--space-7);
+  padding-bottom: var(--section-y);
+}
+
+.contact-head .lede { margin-top: var(--space-4); color: var(--c-muted); }
+.contact-info { display: grid; gap: var(--space-5); align-content: start; }
+.contact-info dt { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-muted); }
+.contact-info dd { margin-top: var(--space-1); font-size: var(--fs-lg); }
+
+.contact-form { display: grid; gap: var(--space-5); }
+
+.contact-form__row { display: grid; gap: var(--space-5); }
+
+@media (min-width: 48rem) {
+  .contact-form__row { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 64rem) {
+  .contact-layout { grid-template-columns: 1fr 1.6fr; gap: var(--space-9); }
+}
+
+.faq-head { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
+.faq { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+
+@media (min-width: 64rem) {
+  .faq-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--space-9); }
+  .faq-head { align-content: start; }
+}
