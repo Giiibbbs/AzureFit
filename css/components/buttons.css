@@ -1,7 +1,8 @@
 /* ==========================================================================
    AzureFit — components/buttons.css
-   One button system: .btn plus a color variant. Every button steps on hover
-   and presses (scale 0.97) on click.
+   One button system: .btn plus a color variant. Pill-shaped; every button
+   steps on hover and presses (scale 0.97) on click.
+   Variants read semantic tokens so they work on dark and light surfaces.
    ========================================================================== */
 
 .btn {
@@ -9,10 +10,10 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 3rem;
-  padding: 0 var(--space-5);
+  min-height: 3.25rem;
+  padding: 0 var(--space-6);
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -30,23 +31,19 @@
 .btn--block { display: flex; width: 100%; }
 .btn--start { justify-self: start; }
 
-/* Azure fill: the main action on light surfaces. */
-.btn--primary { background: var(--c-azure-600); color: var(--c-white); }
+/* Azure fill: the main action. */
+.btn--primary { background: var(--c-azure-500); color: var(--c-white); }
 
-/* Outline: secondary action on light surfaces. */
-.btn--outline { border-color: var(--c-ink); color: var(--c-ink); background: transparent; }
+/* White fill: the main action over photography or glow. */
+.btn--light { background: var(--c-white); color: var(--c-night-1000); }
 
-/* White fill: main action over photography or azure. */
-.btn--light { background: var(--c-white); color: var(--c-ink); }
-
-/* White outline: secondary action over photography or azure. */
-.btn--outline-light { border-color: var(--c-white); color: var(--c-white); background: transparent; }
+/* Outline: secondary action. Adapts to the surface it sits on. */
+.btn--outline { border-color: var(--text); color: var(--text); background: transparent; }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn--primary:hover { background: var(--c-azure-700); }
-  .btn--outline:hover { background: var(--c-ink); color: var(--c-white); }
-  .btn--light:hover { background: var(--c-sand-100); }
-  .btn--outline-light:hover { background: var(--c-white); color: var(--c-ink); }
+  .btn--primary:hover { background: var(--c-azure-600); }
+  .btn--light:hover { background: var(--c-sand-200); }
+  .btn--outline:hover { background: var(--text); color: var(--bg); }
 }
 
 .btn .icon { transition: transform var(--dur-fast) var(--ease-out); }

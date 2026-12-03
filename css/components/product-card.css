@@ -14,6 +14,7 @@
 
 @media (min-width: 48rem) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 80rem) { .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 112rem) { .product-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
 .product-card {
   display: flex;
@@ -26,7 +27,7 @@
   flex: 1;
   flex-direction: column;
   gap: var(--space-3);
-  padding-top: var(--space-3);
+  padding-top: var(--space-4);
 }
 
 .product-card__top {
@@ -48,12 +49,7 @@
   font-size: var(--fs-sm);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.product-card__meta {
-  margin-top: calc(var(--space-2) * -1);
-  font-size: var(--fs-xs);
-  color: var(--c-muted);
+  color: var(--text-muted);
 }
 
 /* ---- Size chips ------------------------------------------------------------ */
@@ -66,7 +62,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--c-muted);
+  color: var(--text-muted);
 }
 
 .sizes__row { display: flex; flex-wrap: wrap; gap: var(--space-1); }
@@ -79,8 +75,8 @@
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding-inline: var(--space-3);
-  border: 1px solid var(--c-control);
-  border-radius: var(--radius);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-pill);
   font-size: var(--fs-sm);
   font-weight: 500;
   cursor: pointer;
@@ -94,19 +90,19 @@
 .size__label:active { transform: scale(0.95); }
 
 @media (hover: hover) and (pointer: fine) {
-  .size__label:hover { border-color: var(--c-ink); }
+  .size__label:hover { border-color: var(--text); }
 }
 
 /* Selected: inverted fill and bold weight (not color alone). */
 .size__input:checked + .size__label {
-  background: var(--c-ink);
-  border-color: var(--c-ink);
-  color: var(--c-white);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
   font-weight: 600;
 }
 
 .size__input:focus-visible + .size__label {
-  outline: 2px solid var(--c-azure-600);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -114,7 +110,7 @@
   min-height: 1.25rem;
   font-size: var(--fs-sm);
   font-weight: 500;
-  color: var(--c-error);
+  color: var(--error);
 }
 
 .product-card__error:empty { min-height: 0; }

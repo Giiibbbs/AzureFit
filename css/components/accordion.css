@@ -4,9 +4,9 @@
    0fr -> 1fr technique, so no fixed heights are needed.
    ========================================================================== */
 
-.accordion { border-top: 1px solid var(--c-ink); }
+.accordion { border-top: 1px solid var(--text); }
 
-.accordion__item { border-bottom: 1px solid var(--c-line); }
+.accordion__item { border-bottom: 1px solid var(--line); }
 
 .accordion__heading { font: inherit; }
 
@@ -17,7 +17,7 @@
   gap: var(--space-4);
   width: 100%;
   min-height: 3.5rem;
-  padding: var(--space-4) 0;
+  padding: var(--space-5) 0;
   background: none;
   border: 0;
   text-align: left;
@@ -30,7 +30,7 @@
 .accordion__trigger[aria-expanded="true"] .accordion__icon { transform: rotate(45deg); }
 
 @media (hover: hover) and (pointer: fine) {
-  .accordion__trigger:hover { color: var(--c-azure-600); }
+  .accordion__trigger:hover { color: var(--accent); }
 }
 
 .accordion__panel {
@@ -49,9 +49,9 @@
 .accordion__inner { min-height: 0; overflow: hidden; }
 
 .accordion__inner p {
-  max-width: 40rem;
+  max-width: 44rem;
   padding-bottom: var(--space-5);
-  color: var(--c-muted);
+  color: var(--text-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

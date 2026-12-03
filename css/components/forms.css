@@ -2,6 +2,8 @@
    AzureFit — components/forms.css
    Fields, validation states and the shared success message.
    Errors appear as text under the field (never color alone).
+   Colors come from semantic tokens, so forms work on dark and on
+   .surface-light sheets.
    ========================================================================== */
 
 .field { display: grid; align-content: start; gap: var(--space-2); }
@@ -14,20 +16,20 @@
   text-transform: uppercase;
 }
 
-.field__req { color: var(--c-error); }
-.form-note { font-size: var(--fs-sm); color: var(--c-muted); }
+.field__req { color: var(--error); }
+.form-note { font-size: var(--fs-sm); color: var(--text-muted); }
 
-.field__hint { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--c-muted); }
+.field__hint { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
 
 .field input,
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 3rem;
+  min-height: 3.25rem;
   padding: var(--space-3) var(--space-4);
-  background: var(--c-white);
-  border: 1px solid var(--c-ink);
-  border-radius: var(--radius);
+  background: var(--field-bg);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-sm);
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 
@@ -36,13 +38,13 @@
 .field input:focus-visible,
 .field select:focus-visible,
 .field textarea:focus-visible {
-  outline: 2px solid var(--c-azure-600);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 .field [aria-invalid="true"] {
-  border-color: var(--c-error);
-  box-shadow: 0 0 0 1px var(--c-error); /* full 2px ring, not a side bar */
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error); /* full 2px ring, not a side bar */
 }
 
 .field__error {
@@ -51,7 +53,7 @@
   gap: var(--space-2);
   font-size: var(--fs-sm);
   font-weight: 500;
-  color: var(--c-error);
+  color: var(--error);
 }
 
 .field__error:empty { display: none; }
@@ -65,17 +67,18 @@
   width: 1.1rem;
   height: 1.1rem;
   margin-top: 0.1rem;
-  background: var(--c-error);
-  color: var(--c-white);
+  background: var(--error);
+  color: var(--bg);
   border-radius: 50%;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 
 .form-success {
   padding: var(--space-5);
-  background: var(--c-azure-100);
-  border: 1px solid var(--c-azure-600);
+  background: var(--bg-raise);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
 }
 
 .form-success:focus { outline: none; }
