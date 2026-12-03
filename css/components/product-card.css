@@ -1,0 +1,121 @@
+/* ==========================================================================
+   AzureFit — components/product-card.css
+   Product grid and card, including the size selector (radio chips).
+   Used on the Products page and the Home "new arrivals" row.
+   ========================================================================== */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7) var(--grid-gap);
+  list-style: none;
+  padding: 0;
+}
+
+@media (min-width: 48rem) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 80rem) { .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.product-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.product-card__name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.product-card__price {
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.product-card__meta {
+  margin-top: calc(var(--space-2) * -1);
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+/* ---- Size chips ------------------------------------------------------------ */
+.sizes { margin: 0; padding: 0; border: 0; min-width: 0; }
+
+.sizes__legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.sizes__row { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+
+.size { position: relative; }
+
+.size__label {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-press) var(--ease-out);
+}
+
+.size__label:active { transform: scale(0.95); }
+
+@media (hover: hover) and (pointer: fine) {
+  .size__label:hover { border-color: var(--c-ink); }
+}
+
+/* Selected: inverted fill and bold weight (not color alone). */
+.size__input:checked + .size__label {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-white);
+  font-weight: 600;
+}
+
+.size__input:focus-visible + .size__label {
+  outline: 2px solid var(--c-azure-600);
+  outline-offset: 2px;
+}
+
+.product-card__error {
+  min-height: 1.25rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-error);
+}
+
+.product-card__error:empty { min-height: 0; }
+
+.product-card .btn { margin-top: auto; }

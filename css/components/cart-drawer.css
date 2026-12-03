@@ -1,0 +1,185 @@
+/* ==========================================================================
+   AzureFit — components/cart-drawer.css
+   Slide-out cart. The markup is injected by js/cart.js.
+   Motion: opens slowly (380ms drawer curve), closes faster (260ms) so the
+   interface feels responsive when dismissed.
+   ========================================================================== */
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--c-scrim);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms var(--ease-out), visibility 0s linear 260ms;
+}
+
+.cart-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-drawer) var(--ease-out);
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-drawer);
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 26rem);
+  background: var(--c-white);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 260ms var(--ease-drawer), visibility 0s linear 260ms;
+}
+
+.cart-drawer.is-open {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--dur-drawer) var(--ease-drawer);
+}
+
+.cart-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.cart-drawer__title { font-size: 1.75rem; }
+
+.cart-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  overscroll-behavior: contain;
+}
+
+.cart-drawer__body:focus { outline: none; }
+
+.cart-drawer__foot {
+  padding: var(--space-5);
+  border-top: 1px solid var(--c-line);
+  background: var(--c-sand-50);
+}
+
+/* ---- Free-shipping progress ------------------------------------------------ */
+.cart-ship {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--c-sand-50);
+  font-size: var(--fs-sm);
+}
+
+.cart-ship__bar {
+  height: 4px;
+  margin-top: var(--space-2);
+  background: var(--c-sand-200);
+  overflow: hidden;
+}
+
+.cart-ship__fill {
+  height: 100%;
+  background: var(--c-azure-600);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* ---- Line items -------------------------------------------------------------- */
+.cart-items { display: grid; list-style: none; padding: 0; }
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.cart-item:first-child { padding-top: 0; }
+
+.cart-item__name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cart-item__meta { font-size: var(--fs-sm); color: var(--c-muted); }
+
+.cart-item__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+}
+
+.qty button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.qty button:active { transform: scale(0.9); }
+
+@media (hover: hover) and (pointer: fine) {
+  .qty button:hover { background: var(--c-sand-100); }
+}
+
+.qty__value { min-width: 1.75rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+.cart-item__price { font-variant-numeric: tabular-nums; font-weight: 500; }
+
+.cart-item__remove {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--c-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cart-item__remove:hover { color: var(--c-ink); }
+}
+
+/* ---- Totals and states --------------------------------------------------------- */
+.cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-note { margin-bottom: var(--space-4); font-size: var(--fs-sm); color: var(--c-muted); }
+
+.cart-empty,
+.cart-demo { display: grid; gap: var(--space-4); justify-items: start; padding-block: var(--space-6); }
+
+.cart-empty p,
+.cart-demo p { color: var(--c-muted); }
+
+.cart-demo__title { font-family: var(--font-display); font-size: 2.25rem; text-transform: uppercase; line-height: 1; }
