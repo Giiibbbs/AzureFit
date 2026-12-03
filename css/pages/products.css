@@ -22,7 +22,7 @@
   min-height: 2.75rem;
   padding: 0 var(--space-4);
   background: transparent;
-  border: 1px solid var(--c-line);
+  border: 1px solid var(--c-control);
   border-radius: 999px;
   font-size: var(--fs-sm);
   font-weight: 500;

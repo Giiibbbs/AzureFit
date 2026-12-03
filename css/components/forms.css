@@ -14,6 +14,9 @@
   text-transform: uppercase;
 }
 
+.field__req { color: var(--c-error); }
+.form-note { font-size: var(--fs-sm); color: var(--c-muted); }
+
 .field__hint { font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--c-muted); }
 
 .field input,
@@ -39,7 +42,7 @@
 
 .field [aria-invalid="true"] {
   border-color: var(--c-error);
-  box-shadow: inset 3px 0 0 var(--c-error);
+  box-shadow: 0 0 0 1px var(--c-error); /* full 2px ring, not a side bar */
 }
 
 .field__error {
@@ -72,7 +75,7 @@
 .form-success {
   padding: var(--space-5);
   background: var(--c-azure-100);
-  border-left: 4px solid var(--c-azure-600);
+  border: 1px solid var(--c-azure-600);
 }
 
 .form-success:focus { outline: none; }

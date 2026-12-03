@@ -31,6 +31,7 @@
 
 .product-card__top {
   display: flex;
+  flex-wrap: wrap; /* price drops under the name at large text sizes */
   justify-content: space-between;
   gap: var(--space-3);
 }
@@ -78,7 +79,7 @@
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding-inline: var(--space-3);
-  border: 1px solid var(--c-line);
+  border: 1px solid var(--c-control);
   border-radius: var(--radius);
   font-size: var(--fs-sm);
   font-weight: 500;

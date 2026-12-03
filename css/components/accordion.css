@@ -53,3 +53,8 @@
   padding-bottom: var(--space-5);
   color: var(--c-muted);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion__panel { transition: none; }
+  .accordion__trigger[aria-expanded="true"] .accordion__icon { transform: none; }
+}

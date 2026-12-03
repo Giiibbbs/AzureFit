@@ -59,7 +59,9 @@
   overscroll-behavior: contain;
 }
 
-.cart-drawer__body:focus { outline: none; }
+/* Focused only by script (after clear/back); show the ring when it is a keyboard user. */
+.cart-drawer__body:focus:not(:focus-visible) { outline: none; }
+.cart-drawer__body:focus-visible { outline-offset: -3px; }
 
 .cart-drawer__foot {
   padding: var(--space-5);
@@ -123,7 +125,7 @@
 .qty {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--c-line);
+  border: 1px solid var(--c-control);
   border-radius: var(--radius);
 }
 
@@ -183,3 +185,19 @@
 .cart-demo p { color: var(--c-muted); }
 
 .cart-demo__title { font-family: var(--font-display); font-size: 2.25rem; text-transform: uppercase; line-height: 1; }
+
+/* Reduced motion: the drawer fades instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .cart-drawer,
+  .cart-drawer.is-open { transform: none; }
+
+  .cart-drawer {
+    opacity: 0;
+    transition: opacity 200ms var(--ease-out), visibility 0s linear 200ms;
+  }
+
+  .cart-drawer.is-open {
+    opacity: 1;
+    transition: opacity 200ms var(--ease-out);
+  }
+}
