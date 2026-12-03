@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | AzureFit</title>
   <meta name="description" content="Questions about sizing, orders or returns? Contact AzureFit or read our FAQ.">
-  <meta name="theme-color" content="#0a5bb5">
+  <meta name="theme-color" content="#030a17">
   <meta property="og:title" content="Contact | AzureFit">
   <meta property="og:description" content="Questions about sizing, orders or returns? Contact AzureFit or read our FAQ.">
   <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/buttons.css">
   <link rel="stylesheet" href="css/components/media.css">
@@ -115,7 +115,7 @@
         <div><dt>Reply time</dt><dd data-assumed>Within one business day</dd></div>
       </dl>
 
-      <div>
+      <div class="sheet surface-light">
         <form class="contact-form" id="contact-form" data-validate novalidate>
           <p class="form-note">Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
           <div class="contact-form__row">
@@ -164,7 +164,7 @@
     </div>
   </div>
 
-  <section class="section section--sand faq" id="faq" aria-labelledby="faq-title">
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-layout">
       <div class="faq-head">
         <h2 id="faq-title">Frequently asked</h2>
@@ -212,11 +212,11 @@
   </section>
 </main>
 
-<footer class="site-footer on-dark">
+<footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <a class="logo" href="index.html" aria-label="AzureFit, home">AZURE<span>FIT</span></a>
+        <p class="site-footer__tagline">Made for the open air</p>
         <p>Athleisure in azure and sand, cut for movement and made to be worn for years.</p>
       </div>
       <nav aria-label="Shop links">
@@ -252,6 +252,19 @@
       <p>Demo store: no payments are taken.</p>
     </div>
   </div>
+  <div class="site-footer__wordmark wordmark" aria-hidden="true">AZUREFIT</div>
 </footer>
+
+<nav class="pill-nav" aria-label="Quick navigation" data-pill inert>
+  <a class="pill-nav__mark" href="index.html" aria-label="AzureFit, home">AF</a>
+  <a href="products.html">Shop</a>
+  <a href="index.html#looks">Looks</a>
+  <a class="hide-md" href="about.html">About</a>
+  <a class="hide-md" href="contact.html">Contact</a>
+  <button type="button" class="pill-nav__cart" data-cart-open aria-haspopup="dialog" aria-label="Open cart, 0 items">
+    <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#bag"></use></svg>
+    <span class="cart-btn__count" data-cart-count hidden>0</span>
+  </button>
+</nav>
 </body>
 </html>
