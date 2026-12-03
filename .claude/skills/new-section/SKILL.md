@@ -14,7 +14,7 @@ description: Add a new page section (hero, tiles, grid, reviews, banner, etc.) t
    - A heading with matching `id` (`h2` unless it is the page's single `h1`).
    - Images: `loading="lazy"` (not for the hero), explicit `width` and `height` to avoid layout shift, meaningful `alt`.
 4. Styles:
-   - Create or extend `css/sections/<name>.css`, imported by the page's stylesheet.
+   - Add its rules to the page's stylesheet in `css/pages/`, or create `css/sections/<name>.css` and add a `<link rel="stylesheet">` for it in the page `<head>` (there is no `@import` chain; every stylesheet is its own link).
    - Mobile-first, BEM classes, CSS variables only (no raw hex, no magic numbers when a spacing token exists).
 5. Behavior (only if needed): a small ES module in `js/`, with a header comment, initialized from the page's entry script. No inline handlers.
 6. Motion: apply `emil-design-eng` for hover, press, and reveal. Honor `prefers-reduced-motion`.
