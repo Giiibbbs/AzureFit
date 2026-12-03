@@ -4,15 +4,24 @@
    (The grid and card live in components/product-card.css.)
    ========================================================================== */
 
-.page-head { padding-block: var(--space-8) var(--space-6); }
-.page-head h1 { margin-top: var(--space-2); }
-.page-head .lede { margin-top: var(--space-4); color: var(--c-muted); }
+.page-head {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.page-head h1 { font-size: clamp(3.5rem, 1.5rem + 9vw, 10rem); }
+.page-head .lede { color: var(--text-muted); }
+
+@media (min-width: 64rem) {
+  .page-head { grid-template-columns: 1.6fr 1fr; align-items: end; }
+}
 
 .toolbar {
   display: grid;
   gap: var(--space-4);
   padding-block: var(--space-4);
-  border-block: 1px solid var(--c-line);
+  border-block: 1px solid var(--line);
   margin-bottom: var(--space-6);
 }
 
@@ -20,10 +29,10 @@
 
 .filter {
   min-height: 2.75rem;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-5);
   background: transparent;
-  border: 1px solid var(--c-control);
-  border-radius: 999px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-pill);
   font-size: var(--fs-sm);
   font-weight: 500;
   transition: background-color var(--dur-fast) var(--ease-out),
@@ -35,14 +44,14 @@
 .filter:active { transform: scale(0.96); }
 
 @media (hover: hover) and (pointer: fine) {
-  .filter:hover { border-color: var(--c-ink); }
+  .filter:hover { border-color: var(--text); }
 }
 
 /* Active filter: inverted fill and bold weight. */
 .filter[aria-pressed="true"] {
-  background: var(--c-ink);
-  border-color: var(--c-ink);
-  color: var(--c-white);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
   font-weight: 600;
 }
 
@@ -59,13 +68,13 @@
 
 .sort select {
   min-height: 2.75rem;
-  padding: 0 var(--space-4);
-  background: var(--c-white);
-  border: 1px solid var(--c-ink);
-  border-radius: var(--radius);
+  padding: 0 var(--space-5);
+  background: var(--field-bg);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-pill);
 }
 
-.result-count { font-size: var(--fs-sm); color: var(--c-muted); }
+.result-count { font-size: var(--fs-sm); color: var(--text-muted); }
 
 .look-note {
   display: flex;
@@ -74,7 +83,9 @@
   gap: var(--space-3);
   margin-bottom: var(--space-5);
   padding: var(--space-3) var(--space-4);
-  background: var(--c-azure-100);
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   font-size: var(--fs-sm);
 }
 
