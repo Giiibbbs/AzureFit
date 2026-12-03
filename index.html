@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AzureFit | Athleisure for the open air</title>
   <meta name="description" content="Soft-structured athleisure in azure and sand. Shop tops, bottoms, outerwear and sets. Free shipping over ₱2,500.">
-  <meta name="theme-color" content="#0a5bb5">
+  <meta name="theme-color" content="#030a17">
   <meta property="og:title" content="AzureFit | Athleisure for the open air">
   <meta property="og:description" content="Soft-structured athleisure in azure and sand. Shop tops, bottoms, outerwear and sets. Free shipping over ₱2,500.">
   <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/buttons.css">
   <link rel="stylesheet" href="css/components/media.css">
@@ -102,15 +102,26 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="hero on-dark" aria-labelledby="hero-title">
-    <div class="media hero__media" data-tone="deep"><img src="assets/images/hero/hero-home.jpg" alt="A runner in an azure windbreaker on a coastal road at sunrise" width="1600" height="1000"></div>
-    <div class="wrap hero__content">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__wordmark wordmark" aria-hidden="true">AZUREFIT</div>
+    <!-- Optional: a transparent PNG of the model. Drop it at this path; it stands in front of the wordmark. -->
+    <img class="hero__cutout" src="assets/images/hero/hero-cutout.png" alt="Model in an azure windbreaker standing in front of the AzureFit wordmark" width="900" height="1300" data-optional data-enter="2">
+    <div class="wrap hero__grid">
       <h1 class="hero__title" id="hero-title" data-enter="1">Athleisure for the open air</h1>
-      <p class="hero__text" data-enter="2">Soft-structured essentials cut for movement. Free shipping on orders over ₱2,500.</p>
-      <div class="hero__actions" data-enter="3">
-        <a class="btn btn--light" href="products.html?sort=newest">Shop new arrivals <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></a>
-        <a class="btn btn--outline-light" href="#looks">Shop the looks</a>
+      <div class="hero__intro" data-enter="2">
+        <p>Soft-structured essentials cut for movement. Free shipping on orders over ₱2,500.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="products.html?sort=newest">Shop new arrivals <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></a>
+          <a class="btn btn--outline" href="#looks">Shop the looks</a>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Our approach">
+    <div class="wrap">
+      <p class="statement">Everyday athleisure, cut for movement. <span>Soft structure, honest fabric and a short palette of azure, sand and white that works together.</span></p>
     </div>
   </section>
 
@@ -120,42 +131,42 @@
         <h2 id="categories-title">Shop by category</h2>
         <a class="link-draw" href="products.html">View all products</a>
       </div>
-      <ul class="tiles">
+      <ul class="rail">
         <li>
-          <a class="tile zoom-on-hover" href="products.html?category=tops">
+          <a class="rail-item zoom-on-hover" href="products.html?category=tops">
             <div class="media ratio-3x4" data-tone="azure"><img src="assets/images/categories/tops.jpg" alt="" width="800" height="1000" loading="lazy"></div>
-            <span class="tile__label"><span class="tile__name">Tops</span><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span>
+            <span class="rail-item__label"><span>Tops</span><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span>
           </a>
         </li>
         <li>
-          <a class="tile zoom-on-hover" href="products.html?category=bottoms">
+          <a class="rail-item zoom-on-hover" href="products.html?category=bottoms">
             <div class="media ratio-3x4" data-tone="sand"><img src="assets/images/categories/bottoms.jpg" alt="" width="800" height="1000" loading="lazy"></div>
-            <span class="tile__label"><span class="tile__name">Bottoms</span><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span>
+            <span class="rail-item__label"><span>Bottoms</span><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span>
           </a>
         </li>
         <li>
-          <a class="tile zoom-on-hover" href="products.html?category=outerwear">
+          <a class="rail-item zoom-on-hover" href="products.html?category=outerwear">
             <div class="media ratio-3x4" data-tone="mist"><img src="assets/images/categories/outerwear.jpg" alt="" width="800" height="1000" loading="lazy"></div>
-            <span class="tile__label"><span class="tile__name">Outerwear</span><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span>
+            <span class="rail-item__label"><span>Outerwear</span><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span>
           </a>
         </li>
         <li>
-          <a class="tile zoom-on-hover" href="products.html?category=sets">
+          <a class="rail-item zoom-on-hover" href="products.html?category=sets">
             <div class="media ratio-3x4" data-tone="deep"><img src="assets/images/categories/sets.jpg" alt="" width="800" height="1000" loading="lazy"></div>
-            <span class="tile__label"><span class="tile__name">Sets</span><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span>
+            <span class="rail-item__label"><span>Sets</span><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span>
           </a>
         </li>
         <li>
-          <a class="tile zoom-on-hover" href="products.html?category=accessories">
+          <a class="rail-item zoom-on-hover" href="products.html?category=accessories">
             <div class="media ratio-3x4" data-tone="sand"><img src="assets/images/categories/accessories.jpg" alt="" width="800" height="1000" loading="lazy"></div>
-            <span class="tile__label"><span class="tile__name">Accessories</span><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span>
+            <span class="rail-item__label"><span>Accessories</span><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span>
           </a>
         </li>
       </ul>
     </div>
   </section>
 
-  <section class="section section--soft" id="looks" aria-labelledby="looks-title">
+  <section class="section" id="looks" aria-labelledby="looks-title">
     <div class="wrap">
       <div class="section__head">
         <h2 id="looks-title">Shop the looks</h2>
@@ -163,19 +174,19 @@
       </div>
       <ul class="looks">
         <li>
-          <a class="look zoom-on-hover on-dark" href="products.html?look=coastal-run">
+          <a class="look zoom-on-hover" href="products.html?look=coastal-run">
             <div class="media ratio-4x5" data-tone="azure"><img src="assets/images/looks/coastal-run.jpg" alt="" width="800" height="1000" loading="lazy"></div>
             <span class="look__label"><span class="look__name">Coastal Run</span><span class="look__cta">Shop the look <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span></span>
           </a>
         </li>
         <li>
-          <a class="look zoom-on-hover on-dark" href="products.html?look=sand-studio">
+          <a class="look zoom-on-hover" href="products.html?look=sand-studio">
             <div class="media ratio-16x10" data-tone="sand"><img src="assets/images/looks/sand-studio.jpg" alt="" width="800" height="1000" loading="lazy"></div>
             <span class="look__label"><span class="look__name">Sand Studio</span><span class="look__cta">Shop the look <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span></span>
           </a>
         </li>
         <li>
-          <a class="look zoom-on-hover on-dark" href="products.html?look=city-azure">
+          <a class="look zoom-on-hover" href="products.html?look=city-azure">
             <div class="media ratio-16x10" data-tone="mist"><img src="assets/images/looks/city-azure.jpg" alt="" width="800" height="1000" loading="lazy"></div>
             <span class="look__label"><span class="look__name">City Azure</span><span class="look__cta">Shop the look <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></span></span>
           </a>
@@ -194,7 +205,7 @@
     </div>
   </section>
 
-  <section class="section section--sand" aria-labelledby="reviews-title">
+  <section class="section" aria-labelledby="reviews-title">
     <div class="wrap">
       <div class="section__head">
         <h2 id="reviews-title">What our customers say</h2>
@@ -221,37 +232,39 @@
   </section>
 
   <section class="section" aria-labelledby="newsletter-title">
-    <div class="wrap newsletter">
-      <div>
-        <h2 id="newsletter-title">Join the AzureFit list</h2>
-        <p class="lede">First look at new drops and restocks. One email a month.</p>
-      </div>
-      <div>
-        <form class="newsletter__form" id="newsletter-form" data-validate novalidate>
-          <div class="newsletter__row">
-            <div class="field">
-              <label for="news-email">Email address</label>
-              <input id="news-email" name="email" type="email" required autocomplete="email" data-label="Email" aria-describedby="news-email-error">
-              <p class="field__error" id="news-email-error"></p>
+    <div class="wrap">
+      <div class="newsletter sheet surface-light">
+        <div>
+          <h2 id="newsletter-title">Join the AzureFit list</h2>
+          <p class="lede">First look at new drops and restocks. One email a month.</p>
+        </div>
+        <div>
+          <form class="newsletter__form" id="newsletter-form" data-validate novalidate>
+            <div class="newsletter__row">
+              <div class="field">
+                <label for="news-email">Email address</label>
+                <input id="news-email" name="email" type="email" required autocomplete="email" data-label="Email" aria-describedby="news-email-error">
+                <p class="field__error" id="news-email-error"></p>
+              </div>
+              <button class="btn btn--primary newsletter__submit" type="submit">Subscribe</button>
             </div>
-            <button class="btn btn--primary newsletter__submit" type="submit">Subscribe</button>
+            <p class="newsletter__fine">Demo form: nothing is stored or sent.</p>
+          </form>
+          <div class="form-success" data-success-for="newsletter-form" tabindex="-1" role="status" hidden>
+            <p class="form-success__title">You are on the list.</p>
+            <p>This is a demo, so no email was saved.</p>
           </div>
-          <p class="newsletter__fine">Demo form: nothing is stored or sent.</p>
-        </form>
-        <div class="form-success" data-success-for="newsletter-form" tabindex="-1" role="status" hidden>
-          <p class="form-success__title">You are on the list.</p>
-          <p>This is a demo, so no email was saved.</p>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer on-dark">
+<footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <a class="logo" href="index.html" aria-label="AzureFit, home">AZURE<span>FIT</span></a>
+        <p class="site-footer__tagline">Made for the open air</p>
         <p>Athleisure in azure and sand, cut for movement and made to be worn for years.</p>
       </div>
       <nav aria-label="Shop links">
@@ -287,6 +300,19 @@
       <p>Demo store: no payments are taken.</p>
     </div>
   </div>
+  <div class="site-footer__wordmark wordmark" aria-hidden="true">AZUREFIT</div>
 </footer>
+
+<nav class="pill-nav" aria-label="Quick navigation" data-pill inert>
+  <a class="pill-nav__mark" href="index.html" aria-label="AzureFit, home">AF</a>
+  <a href="products.html">Shop</a>
+  <a href="index.html#looks">Looks</a>
+  <a class="hide-md" href="about.html">About</a>
+  <a class="hide-md" href="contact.html">Contact</a>
+  <button type="button" class="pill-nav__cart" data-cart-open aria-haspopup="dialog" aria-label="Open cart, 0 items">
+    <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#bag"></use></svg>
+    <span class="cart-btn__count" data-cart-count hidden>0</span>
+  </button>
+</nav>
 </body>
 </html>
