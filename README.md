@@ -16,7 +16,7 @@ python -m http.server 8000
 
 Every image is a placeholder until a file exists at its path. Drop a `.jpg` at the path and it appears; no code changes.
 
-- Hero: `assets/images/hero/hero-home.jpg`
+- Hero model (optional): a transparent PNG at `assets/images/hero/hero-cutout.png`. It stands in front of the giant wordmark; the hero is fully designed without it.
 - Categories: `assets/images/categories/<category>.jpg`
 - Looks: `assets/images/looks/<look-id>.jpg`
 - Products: `assets/images/products/<product-id>-1.jpg` (path set in `data/products.json`)

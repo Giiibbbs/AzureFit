@@ -10,8 +10,8 @@ Act as a senior UI/UX developer specializing in fashion e-commerce. Make design 
 
 - **Pages:** Home, About, Products, Contact.
 - **Stack:** plain HTML, CSS, JavaScript. No frameworks, no build step. Mobile-first and responsive.
-- **Style:** minimal, earthy, editorial. Azure blue, white, and warm sand. Bold uppercase headings, generous whitespace, large lifestyle imagery.
-- **Layout reference only:** https://miliclubofficial.com/. Never copy their name, copy, logo, or images. AzureFit is its own brand.
+- **Style:** "azure night" editorial athleisure. Deep night-blue pages with azure glow, sand and white type, light sheets for dense UI (forms, cart, newsletter). Bold uppercase Anton headings, a giant cropped AZUREFIT wordmark in the hero and footer, a floating pill nav, full-width layouts that use the screen. Large lifestyle imagery.
+- **Layout references only:** https://miliclubofficial.com/ and the dark editorial fashion reference the owner supplied (giant cropped wordmark, cutout model, pill nav, thumbnail rail). Never copy any name, copy, logo, or images. AzureFit is its own brand.
 - **Currency:** PHP (₱). Format with `Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' })`.
 - **Fonts:** Google Fonts. Bold uppercase display face plus Inter for body.
 - **Imagery:** placeholders for now (sand/azure blocks). Use the `assets/images/` naming convention so real photos drop in without code changes.
@@ -52,7 +52,8 @@ Order of work for each page: art direction (`design-taste-frontend`) -> build ->
 - Touch targets at least 44x44px.
 
 ### CSS
-- All colors, fonts, spacing, radii, shadows, easing, and durations are CSS variables defined in `:root` in `css/base.css`. No hard-coded hex values elsewhere.
+- All colors, fonts, spacing, radii, shadows, easing, and durations are CSS variables defined in `css/base.css`. No hard-coded colors elsewhere.
+- Two token layers: palette (`--c-*`) and semantic (`--bg`, `--text`, `--text-muted`, `--line`, `--control`, `--accent`, `--focus`, `--error`). Components use semantic tokens only. `.surface-light` redefines them, so one component works on the dark page and on light sheets.
 - Mobile-first: base styles are mobile, enhance with `min-width` media queries.
 - Class naming: BEM-style (`.card`, `.card__title`, `.card--featured`).
 - Prefer `clamp()` for fluid type and spacing.
