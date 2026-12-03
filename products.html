@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop all | AzureFit</title>
+  <meta name="description" content="Browse AzureFit tops, bottoms, outerwear, sets and accessories. Filter by category and pick your size.">
+  <meta name="theme-color" content="#0a5bb5">
+  <meta property="og:title" content="Shop all | AzureFit">
+  <meta property="og:description" content="Browse AzureFit tops, bottoms, outerwear, sets and accessories. Filter by category and pick your size.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages/products.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="announce"><p>Free shipping over ₱2,500 <span class="hide-sm">· 14-day returns</span></p></div>
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap">
+    <div class="site-header__left">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#menu"></use></svg></button>
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li>
+            <button type="button" class="nav__link" data-mega-trigger aria-expanded="false" aria-controls="mega-shop">Shop <svg class="icon nav__chevron" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#chevron"></use></svg></button>
+            <div class="mega" id="mega-shop" inert>
+              <div class="wrap mega__grid">
+                <div>
+                  <p class="mega__title">Shop by category</p>
+                  <ul class="reset-list mega__list">
+                    <li><a href="products.html?category=tops">Tops</a></li>
+                    <li><a href="products.html?category=bottoms">Bottoms</a></li>
+                    <li><a href="products.html?category=outerwear">Outerwear</a></li>
+                    <li><a href="products.html?category=sets">Sets</a></li>
+                    <li><a href="products.html?category=accessories">Accessories</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="mega__title">Explore</p>
+                  <ul class="reset-list mega__list">
+                    <li><a href="products.html">All products</a></li>
+                    <li><a href="products.html?sort=newest">New arrivals</a></li>
+                    <li><a href="index.html#looks">The looks</a></li>
+                    <li><a href="about.html">Our story</a></li>
+                  </ul>
+                </div>
+                <a class="mega__tile zoom-on-hover" href="products.html?category=sets">
+                  <div class="media ratio-4x5" data-tone="azure"><img src="assets/images/menu/menu-sets.jpg" alt="" width="800" height="1000" loading="lazy"></div>
+                  <span class="mega__tile-label">Sets</span>
+                </a>
+                <a class="mega__tile zoom-on-hover" href="products.html?category=outerwear">
+                  <div class="media ratio-4x5" data-tone="sand"><img src="assets/images/menu/menu-outerwear.jpg" alt="" width="800" height="1000" loading="lazy"></div>
+                  <span class="mega__tile-label">Outerwear</span>
+                </a>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav__link" href="index.html#looks">Looks</a></li>
+          <li><a class="nav__link" href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <a class="logo" href="index.html" aria-label="AzureFit, home">AZURE<span>FIT</span></a>
+    <div class="site-header__right">
+      <a class="nav__link site-header__contact" href="contact.html">Contact</a>
+      <button type="button" class="icon-btn cart-btn" data-cart-open aria-haspopup="dialog" aria-label="Open cart, 0 items">
+        <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#bag"></use></svg>
+        <span class="cart-btn__count" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" inert>
+    <div class="mobile-nav__group">
+      <p class="mobile-nav__title">Shop</p>
+      <a href="products.html">All products</a>
+      <a href="products.html?category=tops">Tops</a>
+      <a href="products.html?category=bottoms">Bottoms</a>
+      <a href="products.html?category=outerwear">Outerwear</a>
+      <a href="products.html?category=sets">Sets</a>
+      <a href="products.html?category=accessories">Accessories</a>
+    </div>
+    <div class="mobile-nav__group">
+      <a href="index.html#looks">Looks</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1" data-products-page>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">The collection</p>
+      <h1 data-page-title>Shop all</h1>
+      <p class="lede">Choose a size, add to cart. Every piece ships free over ₱2,500.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter by category" data-filters></div>
+      <div class="toolbar__side">
+        <p class="result-count" role="status" data-result-count></p>
+        <div class="sort">
+          <label for="sort">Sort by</label>
+          <select id="sort" data-sort>
+            <option value="featured">Featured</option>
+            <option value="newest">Newest</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="look-note" data-look-note hidden>
+      <p>Showing the look: <strong data-look-name></strong></p>
+      <button type="button" class="btn btn--outline" data-clear-look>Show all</button>
+    </div>
+  </div>
+
+  <section class="products-section" aria-label="Products">
+    <div class="wrap">
+      <ul class="product-grid" data-product-grid></ul>
+      <div class="empty-state" data-empty hidden>
+        <h2>Nothing here yet</h2>
+        <p class="muted">No pieces match this filter. Try another category.</p>
+        <a class="btn btn--primary" href="products.html">Shop all</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="logo" href="index.html" aria-label="AzureFit, home">AZURE<span>FIT</span></a>
+        <p>Athleisure in azure and sand, cut for movement and made to be worn for years.</p>
+      </div>
+      <nav aria-label="Shop links">
+        <h2 class="site-footer__title">Shop</h2>
+        <ul class="reset-list site-footer__list">
+          <li><a href="products.html">All products</a></li>
+          <li><a href="products.html?category=tops">Tops</a></li>
+          <li><a href="products.html?category=bottoms">Bottoms</a></li>
+          <li><a href="products.html?category=outerwear">Outerwear</a></li>
+          <li><a href="products.html?category=sets">Sets</a></li>
+          <li><a href="products.html?category=accessories">Accessories</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company links">
+        <h2 class="site-footer__title">Company</h2>
+        <ul class="reset-list site-footer__list">
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html#looks">The looks</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help links">
+        <h2 class="site-footer__title">Help</h2>
+        <ul class="reset-list site-footer__list">
+          <li><a href="contact.html#faq">FAQ</a></li>
+          <li><a href="contact.html#faq-returns">Returns</a></li>
+          <li><a href="contact.html#faq-delivery">Delivery</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__legal">
+      <p>© 2026 AzureFit. All rights reserved.</p>
+      <p>Demo store: no payments are taken.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
