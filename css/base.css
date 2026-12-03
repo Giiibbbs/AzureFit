@@ -25,6 +25,10 @@
   --c-line: rgba(19, 26, 34, 0.14);
   --c-error: #b3261e;
   --c-scrim: rgba(19, 26, 34, 0.5);
+  --c-azure-900: #062f5e;
+  --c-shade-rgb: 8 40 80; /* azure shade used for photo scrims: rgb(var(--c-shade-rgb) / 0.7) */
+  --c-control: #8a919b; /* 3.3:1 on white: boundary of chips, pills and steppers */
+  --c-line-on-dark: rgba(243, 236, 224, 0.2);
 
   /* ---- Type ----------------------------------------------------------- */
   --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
@@ -36,8 +40,8 @@
   --fs-lg: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
   --fs-h3: 1.25rem;
   --fs-h2: clamp(2.25rem, 1.4rem + 3.8vw, 4.75rem);
-  --fs-h1: clamp(3rem, 1.6rem + 6vw, 7rem);
-  --fs-display: clamp(3.5rem, 1.5rem + 9.5vw, 10rem);
+  --fs-h1: clamp(3rem, 1.6rem + 5vw, 5.5rem);
+  --fs-display: clamp(3.5rem, 1.5rem + 7vw, 6.5rem);
 
   /* ---- Space ---------------------------------------------------------- */
   --space-1: 0.25rem;
@@ -57,6 +61,7 @@
   /* ---- Shape ---------------------------------------------------------- */
   --radius: 2px;
   --shadow-lift: 0 14px 30px -18px rgba(19, 26, 34, 0.35);
+  --shadow-menu: 0 24px 40px -30px rgba(19, 26, 34, 0.4);
 
   /* ---- Motion --------------------------------------------------------- */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -160,18 +165,6 @@ h3 {
   line-height: 1.25;
 }
 
-.eyebrow {
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--c-azure-600);
-}
-
-.on-dark .eyebrow {
-  color: var(--c-sand-200);
-}
-
 .lede {
   font-size: var(--fs-lg);
   line-height: 1.5;
@@ -263,18 +256,19 @@ h3 {
   stroke: none;
 }
 
-/* ---- Reduced motion --------------------------------------------------------
-   Movement is removed; short opacity/color changes still run. */
+/* ---- Reduced motion ----------------------------------------------------------
+   Movement goes; state changes stay. Press-scale, hover shifts, zooms and
+   slides are removed here, while opacity fades and color changes keep running
+   so the interface still confirms what happened. Component files add their
+   own fades (cart drawer, hero entrance). */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-  }
+  :where(.btn, .icon-btn, .size__label, .filter, .qty button):active { transform: none; }
+
+  .btn:hover .icon,
+  .tile:hover .icon,
+  .look:hover .icon,
+  .mega__list a:hover,
+  .zoom-on-hover:hover .media > img { transform: none; }
 }

@@ -81,7 +81,7 @@
   background: var(--c-azure-600);
   color: var(--c-white);
   border-radius: 999px;
-  font-size: 0.6875rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   line-height: 1;
 }
@@ -150,7 +150,7 @@
   top: 100%;
   left: 0;
   right: 0;
-  height: calc(100dvh - var(--header-h));
+  height: calc(100dvh - var(--header-h) - var(--announce-h));
   overflow-y: auto;
   padding: var(--space-6) var(--gutter) var(--space-8);
   background: var(--c-white);
@@ -196,6 +196,10 @@
 
 @media (min-width: 64rem) {
   .mobile-nav { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav { transform: none; }
 }
 
 /* ---- Footer --------------------------------------------------------------- */
@@ -261,7 +265,7 @@
   gap: var(--space-2) var(--space-5);
   margin-top: var(--space-8);
   padding-top: var(--space-5);
-  border-top: 1px solid rgba(243, 236, 224, 0.2);
+  border-top: 1px solid var(--c-line-on-dark);
   font-size: var(--fs-sm);
   color: var(--c-sand-300);
 }

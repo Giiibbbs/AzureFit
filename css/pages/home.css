@@ -27,7 +27,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgba(8, 40, 80, 0.7), rgba(8, 40, 80, 0) 65%);
+  background: linear-gradient(to top, rgb(var(--c-shade-rgb) / 0.78), rgb(var(--c-shade-rgb) / 0) 72%);
 }
 
 .hero .media::before { width: 30%; right: 10%; top: 10%; }
@@ -56,9 +56,18 @@
   to { opacity: 1; transform: none; }
 }
 
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .hero [data-enter] {
   animation: rise 700ms var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero [data-enter] { animation-name: fade; }
 }
 
 /* ---- Category tiles ------------------------------------------------------- */
@@ -94,7 +103,7 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(to top, rgba(8, 40, 80, 0.65), rgba(8, 40, 80, 0) 55%);
+  background: linear-gradient(to top, rgb(var(--c-shade-rgb) / 0.65), rgb(var(--c-shade-rgb) / 0) 55%);
   pointer-events: none;
 }
 

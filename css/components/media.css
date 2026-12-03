@@ -33,7 +33,7 @@
 .media[data-tone="deep"] {
   --ph-bg: linear-gradient(170deg, var(--c-azure-600), var(--c-azure-700));
   --ph-sun: var(--c-azure-500);
-  --ph-ground: #062f5e;
+  --ph-ground: var(--c-azure-900);
 }
 
 /* The placeholder sun and ground line. */
