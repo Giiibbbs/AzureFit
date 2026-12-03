@@ -1,0 +1,272 @@
+/* ==========================================================================
+   AzureFit — layout.css
+   Announcement bar, centered-logo header, mobile menu and footer.
+   Shared by every page.
+   ========================================================================== */
+
+/* ---- Announcement bar ---------------------------------------------------- */
+.announce {
+  display: grid;
+  place-items: center;
+  min-height: var(--announce-h);
+  padding: var(--space-2) var(--gutter);
+  background: var(--c-azure-700);
+  color: var(--c-sand-100);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---- Header: [nav | logo | actions] -------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--c-white);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.site-header__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--header-h);
+}
+
+.site-header__left { justify-self: start; }
+.site-header__right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.logo span { color: var(--c-azure-600); }
+
+/* Icon-only buttons (menu, close, cart). 44px minimum target. */
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.icon-btn:active { transform: scale(0.94); }
+
+.cart-btn__count {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.1rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.3rem;
+  background: var(--c-azure-600);
+  color: var(--c-white);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Primary nav (desktop only). */
+.nav { display: none; }
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  background: none;
+  border: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Underline draws in from the left. */
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: 0.55rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+
+.nav__link[aria-current="page"]::after,
+.nav__link[aria-expanded="true"]::after { transform: scaleX(1); }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover::after { transform: scaleX(1); }
+}
+
+.nav__chevron { transition: transform var(--dur-fast) var(--ease-out); }
+.nav__link[aria-expanded="true"] .nav__chevron { transform: rotate(180deg); }
+
+.site-header__contact { display: none; }
+
+@media (min-width: 64rem) {
+  .nav { display: block; }
+  .nav-toggle { display: none; }
+  .site-header__contact { display: inline-flex; }
+}
+
+/* ---- Mobile menu --------------------------------------------------------- */
+.mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+  padding: var(--space-6) var(--gutter) var(--space-8);
+  background: var(--c-white);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out),
+              visibility 0s linear var(--dur-fast);
+}
+
+.mobile-nav.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.mobile-nav__group + .mobile-nav__group {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--c-line);
+}
+
+.mobile-nav__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.mobile-nav a {
+  display: block;
+  padding: var(--space-2) 0;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+@media (min-width: 64rem) {
+  .mobile-nav { display: none; }
+}
+
+/* ---- Footer --------------------------------------------------------------- */
+.site-footer {
+  padding-block: var(--space-8) var(--space-6);
+  background: var(--c-azure-700);
+  color: var(--c-sand-100);
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--space-7) var(--space-6);
+  grid-template-columns: 1fr 1fr;
+}
+
+.site-footer__brand { grid-column: 1 / -1; }
+
+.site-footer__brand .logo { font-size: 2.5rem; }
+.site-footer__brand .logo span { color: var(--c-azure-300); }
+
+.site-footer__brand p {
+  max-width: 24rem;
+  margin-top: var(--space-4);
+  color: var(--c-sand-300);
+}
+
+.site-footer__title {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-sand-200);
+}
+
+.site-footer__list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.site-footer__list a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  color: var(--c-sand-300);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.45rem) / 0 1px no-repeat;
+  transition: background-size 220ms var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__list a:hover {
+    color: var(--c-white);
+    background-size: 100% 1px;
+  }
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(243, 236, 224, 0.2);
+  font-size: var(--fs-sm);
+  color: var(--c-sand-300);
+}
+
+@media (min-width: 48rem) {
+  .site-footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .site-footer__brand { grid-column: auto; }
+}
