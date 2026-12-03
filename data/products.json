@@ -1,0 +1,196 @@
+{
+  "categories": [
+    { "id": "tops", "name": "Tops" },
+    { "id": "bottoms", "name": "Bottoms" },
+    { "id": "outerwear", "name": "Outerwear" },
+    { "id": "sets", "name": "Sets" },
+    { "id": "accessories", "name": "Accessories" }
+  ],
+  "looks": [
+    {
+      "id": "coastal-run",
+      "name": "Coastal Run",
+      "productIds": ["coastline-windbreaker", "studio-flow-shorts", "everyday-cap"]
+    },
+    {
+      "id": "sand-studio",
+      "name": "Sand Studio",
+      "productIds": ["sand-lounge-set", "carry-tote"]
+    },
+    {
+      "id": "city-azure",
+      "name": "City Azure",
+      "productIds": ["cloud-zip-crew", "sandstone-joggers", "azure-seamless-tank"]
+    }
+  ],
+  "products": [
+    {
+      "id": "azure-rib-set",
+      "name": "Azure Rib Set",
+      "category": "sets",
+      "price": 3290,
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["azure"],
+      "tone": "azure",
+      "image": "assets/images/products/azure-rib-set-1.jpg",
+      "imageAlt": "Model wearing the Azure Rib Set, a fitted rib top and matching leggings in azure blue",
+      "description": "Ribbed top and high-rise legging with a soft, supportive hold.",
+      "featured": true,
+      "createdAt": "2026-11-20"
+    },
+    {
+      "id": "coastline-windbreaker",
+      "name": "Coastline Windbreaker",
+      "category": "outerwear",
+      "price": 3490,
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["azure", "sand"],
+      "tone": "mist",
+      "image": "assets/images/products/coastline-windbreaker-1.jpg",
+      "imageAlt": "Lightweight azure windbreaker with a half-zip collar worn on a seaside path",
+      "description": "Packable, wind-resistant shell that folds into its own pocket.",
+      "featured": true,
+      "createdAt": "2026-11-18"
+    },
+    {
+      "id": "sand-lounge-set",
+      "name": "Sand Lounge Set",
+      "category": "sets",
+      "price": 3690,
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["sand"],
+      "tone": "sand",
+      "image": "assets/images/products/sand-lounge-set-1.jpg",
+      "imageAlt": "Sand-colored relaxed sweatshirt and wide-leg pants styled together",
+      "description": "Brushed-back sweatshirt and wide-leg pant in warm sand.",
+      "featured": true,
+      "createdAt": "2026-11-15"
+    },
+    {
+      "id": "azure-seamless-tank",
+      "name": "Azure Seamless Tank",
+      "category": "tops",
+      "price": 1290,
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["azure", "white"],
+      "tone": "azure",
+      "image": "assets/images/products/azure-seamless-tank-1.jpg",
+      "imageAlt": "Seamless azure tank top with a scooped neckline",
+      "description": "Seamless knit tank with a scooped back and a smooth, second-skin feel.",
+      "featured": true,
+      "createdAt": "2026-11-10"
+    },
+    {
+      "id": "sand-longline-tee",
+      "name": "Sand Longline Tee",
+      "category": "tops",
+      "price": 1490,
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["sand", "white"],
+      "tone": "sand",
+      "image": "assets/images/products/sand-longline-tee-1.jpg",
+      "imageAlt": "Longline sand-colored tee with a relaxed drop shoulder",
+      "description": "Heavyweight cotton blend tee with a longer hem and relaxed shoulder.",
+      "featured": false,
+      "createdAt": "2026-10-28"
+    },
+    {
+      "id": "cloud-zip-crew",
+      "name": "Cloud Zip Crew",
+      "category": "tops",
+      "price": 2490,
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["white", "azure"],
+      "tone": "mist",
+      "image": "assets/images/products/cloud-zip-crew-1.jpg",
+      "imageAlt": "Soft white quarter-zip crew sweatshirt with azure trim",
+      "description": "Quarter-zip fleece crew that layers under a shell or stands alone.",
+      "featured": false,
+      "createdAt": "2026-10-20"
+    },
+    {
+      "id": "studio-flow-shorts",
+      "name": "Studio Flow Shorts",
+      "category": "bottoms",
+      "price": 1590,
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["azure", "sand"],
+      "tone": "azure",
+      "image": "assets/images/products/studio-flow-shorts-1.jpg",
+      "imageAlt": "Azure running shorts with a drawcord waist and side pockets",
+      "description": "Lightweight, quick-drying shorts with a zip pocket for keys.",
+      "featured": true,
+      "createdAt": "2026-10-12"
+    },
+    {
+      "id": "sandstone-joggers",
+      "name": "Sandstone Joggers",
+      "category": "bottoms",
+      "price": 2290,
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["sand"],
+      "tone": "sand",
+      "image": "assets/images/products/sandstone-joggers-1.jpg",
+      "imageAlt": "Tapered sand-colored joggers with a ribbed ankle cuff",
+      "description": "Tapered joggers in soft French terry, cut for an easy, clean line.",
+      "featured": false,
+      "createdAt": "2026-10-05"
+    },
+    {
+      "id": "high-rise-rib-leggings",
+      "name": "High-Rise Rib Leggings",
+      "category": "bottoms",
+      "price": 2190,
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["azure", "ink"],
+      "tone": "deep",
+      "image": "assets/images/products/high-rise-rib-leggings-1.jpg",
+      "imageAlt": "High-rise ribbed leggings in deep azure",
+      "description": "High-rise rib legging with a wide waistband that stays put.",
+      "featured": false,
+      "createdAt": "2026-09-22"
+    },
+    {
+      "id": "dune-half-zip",
+      "name": "Dune Half-Zip",
+      "category": "outerwear",
+      "price": 2990,
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["sand"],
+      "tone": "sand",
+      "image": "assets/images/products/dune-half-zip-1.jpg",
+      "imageAlt": "Sand half-zip pullover with a stand collar",
+      "description": "Textured half-zip pullover with a stand collar and kangaroo pocket.",
+      "featured": false,
+      "createdAt": "2026-09-14"
+    },
+    {
+      "id": "everyday-cap",
+      "name": "Everyday Cap",
+      "category": "accessories",
+      "price": 890,
+      "sizes": ["One size"],
+      "colors": ["azure", "sand"],
+      "tone": "mist",
+      "image": "assets/images/products/everyday-cap-1.jpg",
+      "imageAlt": "Six-panel cap in azure with a small embroidered mark",
+      "description": "Six-panel cap with an adjustable strap and a small embroidered mark.",
+      "featured": false,
+      "createdAt": "2026-09-01"
+    },
+    {
+      "id": "carry-tote",
+      "name": "Carry Tote",
+      "category": "accessories",
+      "price": 1490,
+      "sizes": ["One size"],
+      "colors": ["sand"],
+      "tone": "sand",
+      "image": "assets/images/products/carry-tote-1.jpg",
+      "imageAlt": "Structured canvas tote in sand with leather-look handles",
+      "description": "Structured canvas tote sized for a mat, a towel and a laptop.",
+      "featured": false,
+      "createdAt": "2026-08-25"
+    }
+  ]
+}
