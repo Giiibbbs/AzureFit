@@ -90,6 +90,16 @@
   line-height: 1;
 }
 
+.cart-btn__count.is-pop {
+  animation: badge-pop 340ms var(--ease-out);
+}
+
+@keyframes badge-pop {
+  0% { transform: scale(0.75); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
 /* Primary nav (desktop only). */
 .nav { display: none; }
 .nav__list {
@@ -204,6 +214,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav { transform: none; }
+  .cart-btn__count.is-pop { animation: none; }
 }
 
 /* ---- Floating pill nav ------------------------------------------------------

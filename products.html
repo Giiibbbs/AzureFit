@@ -19,10 +19,19 @@
   <link rel="stylesheet" href="css/components/media.css">
   <link rel="stylesheet" href="css/components/mega-menu.css">
   <link rel="stylesheet" href="css/components/product-card.css">
+  <link rel="stylesheet" href="css/components/viewer3d.css">
   <link rel="stylesheet" href="css/components/cart-drawer.css">
   <link rel="stylesheet" href="css/components/accordion.css">
   <link rel="stylesheet" href="css/components/forms.css">
   <link rel="stylesheet" href="css/pages/products.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -104,8 +113,8 @@
 <main id="main" tabindex="-1" data-products-page>
   <div class="wrap">
     <div class="page-head">
-      <h1 data-page-title>Shop all</h1>
-      <p class="lede">Choose a size, add to cart. Every piece ships free over ₱2,500.</p>
+      <h1 data-page-title data-enter="1">Shop all</h1>
+      <p class="lede" data-enter="2">Choose a size, add to cart. Every piece ships free over ₱2,500.</p>
     </div>
 
     <div class="toolbar">
