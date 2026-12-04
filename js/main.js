@@ -11,6 +11,7 @@ import { initCart } from "./cart.js";
 import { initFeatured, initProductsPage } from "./products.js";
 import { initAccordions } from "./accordion.js";
 import { initForms } from "./form-validation.js";
+import { initMarquee } from "./marquee.js";
 
 initMediaFallback();
 initNav();
@@ -19,3 +20,4 @@ initForms();
 initCart();
 initFeatured();
 initProductsPage();
+initMarquee();
