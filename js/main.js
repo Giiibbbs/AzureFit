@@ -11,11 +11,15 @@ import { initCart } from "./cart.js";
 import { initFeatured, initProductsPage } from "./products.js";
 import { initAccordions } from "./accordion.js";
 import { initForms } from "./form-validation.js";
+import { initReveal } from "./reveal.js";
+import { initHero3D } from "./hero3d.js";
 
 initMediaFallback();
 initNav();
 initAccordions();
 initForms();
 initCart();
+initReveal();
+initHero3D();
 initFeatured();
 initProductsPage();

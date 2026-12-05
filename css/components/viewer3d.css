@@ -1,0 +1,275 @@
+/* ==========================================================================
+   AzureFit — components/viewer3d.css
+   Interactive 3D Garment Studio modal and the "3D" trigger button on cards.
+   ========================================================================== */
+
+.product-card__media {
+  position: relative;
+}
+
+.product-card__3d {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.85rem;
+  background: color-mix(in srgb, var(--c-night-1000) 78%, transparent);
+  color: var(--c-white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-press) var(--ease-out);
+}
+
+.product-card__3d:active { transform: scale(0.94); }
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card__3d:hover {
+    background: var(--c-azure-600);
+    border-color: var(--c-azure-300);
+  }
+}
+
+.product-card__3d-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/* ---- 3D Viewer Modal ------------------------------------------------------- */
+.viewer3d-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgb(var(--c-shade-rgb) / 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+}
+
+.viewer3d-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.viewer3d-dialog {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: min(100%, 56rem);
+  height: min(88dvh, 44rem);
+  background:
+    radial-gradient(70% 60% at 50% 45%, color-mix(in srgb, var(--c-azure-700) 45%, transparent), transparent 75%),
+    var(--c-night-900);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-menu);
+  overflow: hidden;
+  transform: translateY(14px) scale(0.98);
+  transition: transform var(--dur-drawer) var(--ease-drawer);
+}
+
+.viewer3d-backdrop.is-open .viewer3d-dialog {
+  transform: none;
+}
+
+.viewer3d-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.viewer3d-kicker {
+  width: 100%;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.viewer3d-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+.viewer3d-title {
+  font-size: clamp(1.35rem, 1rem + 1.2vw, 1.85rem);
+  line-height: 1;
+}
+
+.viewer3d-price {
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.viewer3d-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 18rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.viewer3d-stage:active { cursor: grabbing; }
+
+.viewer3d-stage canvas,
+.garment-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.viewer3d-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  text-align: center;
+  pointer-events: none;
+}
+
+.viewer3d-stage:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+
+.viewer3d-hint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-4);
+  transform: translateX(-50%);
+  padding: 0.35rem 0.85rem;
+  background: color-mix(in srgb, var(--c-night-1000) 72%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.viewer3d-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--c-night-1000) 55%, transparent);
+}
+
+.viewer3d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.viewer3d-ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 var(--space-3);
+  background: var(--field-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              transform var(--dur-press) var(--ease-out);
+}
+
+.viewer3d-ctrl:active { transform: scale(0.95); }
+
+.viewer3d-ctrl:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.viewer3d-ctrl[aria-pressed="true"],
+.viewer3d-ctrl--accent {
+  background: var(--c-azure-500);
+  border-color: var(--c-azure-400);
+  color: var(--c-white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .viewer3d-ctrl:hover:not(:disabled) {
+    background: var(--line);
+    border-color: var(--control);
+  }
+  .viewer3d-ctrl[aria-pressed="true"]:hover:not(:disabled),
+  .viewer3d-ctrl--accent:hover:not(:disabled) {
+    background: var(--c-azure-600);
+  }
+}
+
+.viewer3d-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  max-width: 28rem;
+}
+
+/* Fallback CSS 3D stage if WebGL is unavailable */
+.viewer3d-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  perspective: 900px;
+}
+
+.viewer3d-fallback img {
+  max-height: 76%;
+  max-width: 76%;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-menu);
+  transform-style: preserve-3d;
+  transition: transform 80ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer3d-dialog { transform: none; transition: none; }
+  .product-card__3d:active,
+  .viewer3d-ctrl:active { transform: none; }
+}

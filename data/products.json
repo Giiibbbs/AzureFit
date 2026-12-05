@@ -50,7 +50,8 @@
       ],
       "tone": "azure",
       "image": "assets/images/products/azure-wave-tee-1.png",
-      "imageAlt": "Model in an oversized azure tee with a small white wave logo on the chest, worn with khaki pants",
+      "cutout": "assets/images/cutouts/azure-wave-tee.png",
+      "imageAlt": "Studio ghost-mannequin photo of an oversized azure tee with a small white wave logo on the chest",
       "description": "Heavyweight oversized tee in azure with a small wave mark on the chest.",
       "featured": true,
       "createdAt": "2026-11-28"
@@ -72,7 +73,8 @@
       ],
       "tone": "sand",
       "image": "assets/images/products/sand-wave-tee-1.png",
-      "imageAlt": "Model in an oversized sand tee with a small navy wave logo on the chest",
+      "cutout": "assets/images/cutouts/sand-wave-tee.png",
+      "imageAlt": "Studio ghost-mannequin photo of an oversized sand tee with a small navy wave logo on the chest",
       "description": "The same easy, oversized cut in warm sand with a navy wave mark.",
       "featured": true,
       "createdAt": "2026-11-27"
@@ -94,7 +96,8 @@
       ],
       "tone": "deep",
       "image": "assets/images/products/city-walking-tee-1.png",
-      "imageAlt": "Model in a black tee with a framed blue and sand illustration of a jeepney on a city street and the words City Walking",
+      "cutout": "assets/images/cutouts/city-walking-tee.png",
+      "imageAlt": "Studio ghost-mannequin photo of a black tee with a framed blue and sand illustration of a jeepney on a city street and the words City Walking",
       "description": "Black heavyweight tee with a framed street-scene print in azure and sand.",
       "featured": true,
       "createdAt": "2026-11-26"
@@ -116,7 +119,8 @@
       ],
       "tone": "deep",
       "image": "assets/images/products/azure-club-tee-1.png",
-      "imageAlt": "Back of a navy tee with an Azure Club arched outline and a round AzureFit Since 2026 crest",
+      "cutout": "assets/images/cutouts/azure-club-tee.png",
+      "imageAlt": "Studio ghost-mannequin photo of the back of a navy tee with an Azure Club arched outline and a round AzureFit Since 2026 crest",
       "description": "Navy tee with an Azure Club varsity arch and crest across the back.",
       "featured": false,
       "createdAt": "2026-11-25"
@@ -138,7 +142,8 @@
       ],
       "tone": "mist",
       "image": "assets/images/products/surf-club-tee-1.png",
-      "imageAlt": "Smiling model in a white tee with azure sleeve stripes and a seagull paddling a surfboard, AzureFit Surf Club",
+      "cutout": "assets/images/cutouts/surf-club-tee.png",
+      "imageAlt": "Studio ghost-mannequin photo of a white tee with azure sleeve stripes and a seagull paddling a surfboard, AzureFit Surf Club",
       "description": "White boxy tee with azure sleeve stripes and a paddling seagull.",
       "featured": true,
       "createdAt": "2026-11-24"
@@ -160,7 +165,8 @@
       ],
       "tone": "sand",
       "image": "assets/images/products/lipa-to-mnl-tee-1.png",
-      "imageAlt": "Model lying on a studio floor in a white tee with a large patterned Azure Fit graphic and the line From Lipa to MNL",
+      "cutout": "assets/images/cutouts/lipa-to-mnl-tee.png",
+      "imageAlt": "Studio ghost-mannequin photo of a white tee with a large patterned Azure Fit graphic and the line From Lipa to MNL",
       "description": "White tee with a wave-and-sun patterned Azure wordmark and a script Fit.",
       "featured": false,
       "createdAt": "2026-11-23"
@@ -183,10 +189,210 @@
       ],
       "tone": "deep",
       "image": "assets/images/products/mesh-jersey-26-1.png",
-      "imageAlt": "Model in a black mesh jersey with white shoulder panels, blue piping and a large blue number 26 with two white stars",
+      "cutout": "assets/images/cutouts/mesh-jersey-26.png",
+      "imageAlt": "Studio ghost-mannequin photo of a black mesh jersey with white shoulder panels, blue piping and a large blue number 26 with two white stars",
       "description": "Breathable mesh jersey with contrast shoulders, piping and a number 26 print.",
       "featured": true,
       "createdAt": "2026-11-22"
+    },
+    {
+      "id": "azure-mesh-shorts",
+      "name": "Azure Mesh Shorts",
+      "category": "bottoms",
+      "price": 1590,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "azure"
+      ],
+      "tone": "azure",
+      "image": "assets/images/products/azure-mesh-shorts-1.png",
+      "cutout": "assets/images/cutouts/azure-mesh-shorts.png",
+      "imageAlt": "Studio ghost-mannequin photo of azure mesh shorts with a white side stripe and a small wave logo",
+      "description": "Light, quick-drying mesh shorts with an elastic waist and white side piping.",
+      "featured": false,
+      "createdAt": "2026-11-21"
+    },
+    {
+      "id": "sand-crop-mesh-set",
+      "name": "Sand Crop and Mesh Set",
+      "category": "sets",
+      "price": 2690,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "sand",
+        "azure"
+      ],
+      "tone": "sand",
+      "image": "assets/images/products/sand-crop-mesh-set-1.png",
+      "cutout": "assets/images/cutouts/sand-crop-mesh-set.png",
+      "imageAlt": "Studio ghost-mannequin photo of a sand cropped tee with a small centered wave logo paired with azure mesh shorts with white piping",
+      "description": "Sand cropped tee and azure mesh shorts, made to be worn together.",
+      "featured": true,
+      "createdAt": "2026-11-20"
+    },
+    {
+      "id": "heather-sweatpants",
+      "name": "Heather Sweatpants",
+      "category": "bottoms",
+      "price": 2290,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "grey"
+      ],
+      "tone": "mist",
+      "image": "assets/images/products/heather-sweatpants-1.png",
+      "cutout": "assets/images/cutouts/heather-sweatpants.png",
+      "imageAlt": "Studio ghost-mannequin photo of heather grey straight-leg sweatpants with a drawcord and a small embroidered wave logo",
+      "description": "Straight-leg French terry sweatpants in heather grey with an embroidered mark.",
+      "featured": false,
+      "createdAt": "2026-11-19"
+    },
+    {
+      "id": "sand-wide-sweats",
+      "name": "Sand Wide-Leg Sweats",
+      "category": "bottoms",
+      "price": 2290,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "sand"
+      ],
+      "tone": "sand",
+      "image": "assets/images/products/sand-wide-sweats-1.png",
+      "cutout": "assets/images/cutouts/sand-wide-sweats.png",
+      "imageAlt": "Studio ghost-mannequin photo of wide-leg sand sweatpants with a cream drawcord and a small embroidered logo",
+      "description": "Wide-leg sweatpants in soft sand terry with a cream drawcord.",
+      "featured": false,
+      "createdAt": "2026-11-18"
+    },
+    {
+      "id": "sand-terry-shorts",
+      "name": "Sand Terry Shorts",
+      "category": "bottoms",
+      "price": 1590,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "sand"
+      ],
+      "tone": "sand",
+      "image": "assets/images/products/sand-terry-shorts-1.png",
+      "imageAlt": "Model in sand terry shorts with a cream drawcord and a small woven label, with a white tee and sneakers",
+      "description": "Knee-length French terry shorts in sand with a drawcord waist.",
+      "featured": false,
+      "createdAt": "2026-11-17"
+    },
+    {
+      "id": "coastline-windbreaker",
+      "name": "Coastline Windbreaker",
+      "category": "outerwear",
+      "price": 3490,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "azure",
+        "sand"
+      ],
+      "tone": "azure",
+      "image": "assets/images/products/coastline-windbreaker-1.png",
+      "cutout": "assets/images/cutouts/coastline-windbreaker.png",
+      "imageAlt": "Studio ghost-mannequin photo of an azure hooded windbreaker with sand side panels, cream piping and a small white wave logo",
+      "description": "Packable, wind-resistant hooded shell in azure with sand side panels and reflective piping.",
+      "featured": false,
+      "createdAt": "2026-10-18"
+    },
+    {
+      "id": "dune-half-zip",
+      "name": "Dune Half-Zip",
+      "category": "outerwear",
+      "price": 2990,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "sand"
+      ],
+      "tone": "sand",
+      "image": "assets/images/products/dune-half-zip-1.png",
+      "imageAlt": "Model in a sand sherpa fleece half-zip pullover with a stand collar, an azure zip pull and kangaroo pockets, worn with black leggings",
+      "description": "Cozy sherpa fleece half-zip with a stand collar, ribbed cuffs and an azure zip pull.",
+      "featured": false,
+      "createdAt": "2026-09-14"
+    },
+    {
+      "id": "everyday-cap",
+      "name": "Everyday Cap",
+      "category": "accessories",
+      "price": 890,
+      "sizes": [
+        "One size"
+      ],
+      "colors": [
+        "azure"
+      ],
+      "tone": "mist",
+      "image": "assets/images/products/everyday-cap-1.png",
+      "cutout": "assets/images/cutouts/everyday-cap.png",
+      "imageAlt": "Azure six-panel cap with AzureFit across the front, a sand under-brim and the number 26 on the brim",
+      "description": "Six-panel azure cap with a sand under-brim, a wave mark and an adjustable strap.",
+      "featured": false,
+      "createdAt": "2026-09-01"
+    },
+    {
+      "id": "carry-tote",
+      "name": "Carry Tote",
+      "category": "accessories",
+      "price": 1490,
+      "sizes": [
+        "One size"
+      ],
+      "colors": [
+        "natural"
+      ],
+      "tone": "sand",
+      "image": "assets/images/products/carry-tote-1.png",
+      "cutout": "assets/images/cutouts/carry-tote.png",
+      "imageAlt": "Natural canvas tote with a small blue wave, sun and shell print and the line for people who move",
+      "description": "Natural canvas tote with a wave, sun and shell print, sized for a mat, a towel and a laptop.",
+      "featured": false,
+      "createdAt": "2026-08-25"
     }
   ]
 }

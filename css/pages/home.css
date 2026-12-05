@@ -11,13 +11,17 @@
   overflow: hidden;
   display: grid;
   align-content: start;
+<<<<<<< HEAD
   min-height: max(40rem, calc(100svh - var(--header-h) - var(--announce-h)));
+=======
+  padding-bottom: clamp(4.5rem, 12vw, 7rem);
+>>>>>>> duidonat/main
   background:
     radial-gradient(75% 65% at 50% 64%, color-mix(in srgb, var(--c-azure-700) 90%, transparent), transparent 78%),
     linear-gradient(180deg, var(--c-night-900), var(--c-night-1000) 72%);
 }
 
-/* An azure light streak crossing the page, like light behind the model. */
+/* An azure light streak crossing the page behind the 3D garment stage. */
 .hero__glow {
   position: absolute;
   inset: 0;
@@ -43,6 +47,7 @@
     color-mix(in srgb, var(--c-azure-300) 45%, transparent) 62%,
     transparent 88%);
   transform: rotate(-22deg);
+  animation: glow-drift 16s var(--ease-in-out) infinite alternate;
 }
 
 .hero__glow::after {
@@ -52,8 +57,22 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: color-mix(in srgb, var(--c-azure-600) 55%, transparent);
+  animation: glow-pulse 12s var(--ease-in-out) infinite alternate;
 }
 
+<<<<<<< HEAD
+=======
+@keyframes glow-drift {
+  from { transform: rotate(-22deg) translate3d(-2%, 0, 0); opacity: 0.9; }
+  to { transform: rotate(-20deg) translate3d(2%, 3%, 0); opacity: 1; }
+}
+
+@keyframes glow-pulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.08); opacity: 1; }
+}
+
+>>>>>>> duidonat/main
 .hero__wordmark {
   position: absolute;
   left: 0;
@@ -61,27 +80,26 @@
   bottom: 0;
   z-index: 1;
   transform: translateY(13%);
+  animation: wordmark-rise 900ms var(--ease-out) 80ms both;
 }
 
-/* Optional transparent PNG of the model, standing in front of the wordmark. */
-.hero__cutout {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: 0;
-  translate: -50% 0;
-  height: 62%;
-  width: auto;
-  max-width: none;
-  pointer-events: none;
+@keyframes wordmark-rise {
+  from { opacity: 0; transform: translateY(20%); }
+  to { opacity: 1; transform: translateY(13%); }
 }
 
-.hero__grid {
+.hero__body {
   position: relative;
   z-index: 3;
   display: grid;
+  gap: var(--space-6);
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+.hero__grid {
+  display: grid;
   gap: var(--space-5);
-  padding-top: clamp(2rem, 5vw, 4.5rem);
+  align-content: start;
 }
 
 .hero__title {
@@ -93,7 +111,112 @@
 .hero__intro p { font-size: var(--fs-lg); color: var(--c-white); } /* white keeps 4.9:1 even over the brightest glow */
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
+/* Interactive 3D garment stage */
+.hero__stage-wrap {
+  display: grid;
+  gap: var(--space-3);
+  align-content: center;
+}
+
+.hero__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(20rem, 76vw, 27rem);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.hero__stage:active { cursor: grabbing; }
+
+.hero__stage-fallback {
+  max-height: 88%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 40px rgb(var(--c-shade-rgb) / 0.72));
+  animation: float-garment 5.5s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes float-garment {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+.hero__stage-hint {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-2);
+  transform: translateX(-50%);
+  padding: 0.3rem 0.85rem;
+  background: color-mix(in srgb, var(--c-night-1000) 72%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hero__switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.hero__pill,
+.hero__studio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-press) var(--ease-out);
+}
+
+.hero__pill {
+  background: color-mix(in srgb, var(--c-night-800) 78%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.hero__pill[aria-pressed="true"] {
+  background: var(--c-white);
+  border-color: var(--c-white);
+  color: var(--c-night-1000);
+}
+
+.hero__studio-btn {
+  background: color-mix(in srgb, var(--c-azure-600) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--c-azure-400);
+  color: var(--c-white);
+}
+
+.hero__pill:active,
+.hero__studio-btn:active { transform: scale(0.96); }
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__pill:hover { border-color: var(--text); }
+  .hero__studio-btn:hover { background: var(--c-azure-500); }
+}
+
 @media (min-width: 64rem) {
+<<<<<<< HEAD
   .hero__cutout { height: 90%; }
 
   .hero__grid {
@@ -123,10 +246,38 @@
 [data-enter] {
   animation: rise 800ms var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 100ms);
+=======
+  .hero {
+    min-height: max(42rem, calc(100svh - var(--header-h) - var(--announce-h)));
+    align-content: center;
+    padding-bottom: clamp(4rem, 7vw, 6.5rem);
+  }
+
+  .hero__body {
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-7);
+    padding-top: 0;
+  }
+
+  .hero__stage { height: clamp(26rem, 62svh, 38rem); }
+>>>>>>> duidonat/main
 }
 
+/* Hero reduced motion: ambient glow and floating garment stay still. */
 @media (prefers-reduced-motion: reduce) {
-  [data-enter] { animation-name: fade; }
+  .hero__glow::before,
+  .hero__glow::after,
+  .hero__stage-fallback { animation: none; }
+
+  .hero__wordmark {
+    animation-name: fade;
+    animation-duration: 360ms;
+    animation-delay: 0ms;
+  }
+
+  .hero__pill:active,
+  .hero__studio-btn:active { transform: none; }
 }
 
 /* ---- Statement ------------------------------------------------------------- */
@@ -215,7 +366,12 @@
   z-index: 2;
   border-radius: var(--radius-lg);
   background: linear-gradient(to top, rgb(var(--c-shade-rgb) / 0.75), rgb(var(--c-shade-rgb) / 0) 60%);
+  transition: opacity var(--dur-base) var(--ease-out);
   pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .look:hover::after { opacity: 0.92; }
 }
 
 .look__label {
@@ -277,7 +433,20 @@
   height: 100%;
   padding: var(--space-6);
   background: var(--bg-raise);
+  border: 1px solid transparent;
   border-radius: var(--radius-card);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .review:hover {
+    border-color: var(--line);
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review:hover { transform: none; }
 }
 
 .review__stars { display: flex; gap: 2px; color: var(--accent); }

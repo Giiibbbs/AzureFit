@@ -96,6 +96,7 @@
   --dur-fast: 180ms;
   --dur-base: 240ms;
   --dur-drawer: 380ms;
+  --dur-slow: 640ms;
 
   /* ---- Layers --------------------------------------------------------------- */
   --z-header: 50;
@@ -292,6 +293,42 @@ h3 {
   mask-image: linear-gradient(to bottom, #000 30%, transparent 96%);
 }
 
+/* ---- Entrance & Scroll Reveal -------------------------------------------------
+   [data-enter] runs once on page load.
+   [data-reveal] is observed by js/reveal.js and animates in when scrolled into view.
+   Both use GPU-composited properties (opacity, transform) and respect reduced motion. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+[data-enter="1"] { --i: 1; }
+[data-enter="2"] { --i: 2; }
+[data-enter="3"] { --i: 3; }
+
+[data-enter] {
+  animation: rise 760ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 65ms);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
 /* ---- Reduced motion -----------------------------------------------------------
    Movement goes; state changes stay. Press-scale, hover shifts, zooms and
    slides are removed here, while opacity fades and color changes keep running
@@ -299,6 +336,17 @@ h3 {
    own fades (cart drawer, pill nav, hero entrance). */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+
+  [data-enter] {
+    animation-name: fade;
+    animation-duration: 320ms;
+  }
+
+  .reveal-ready [data-reveal] {
+    transform: none;
+    transition: opacity 280ms var(--ease-out);
+    transition-delay: 0ms;
+  }
 
   :where(.btn, .icon-btn, .size__label, .filter, .qty button):active { transform: none; }
 

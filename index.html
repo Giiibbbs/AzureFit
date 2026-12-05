@@ -19,10 +19,19 @@
   <link rel="stylesheet" href="css/components/media.css">
   <link rel="stylesheet" href="css/components/mega-menu.css">
   <link rel="stylesheet" href="css/components/product-card.css">
+  <link rel="stylesheet" href="css/components/viewer3d.css">
   <link rel="stylesheet" href="css/components/cart-drawer.css">
   <link rel="stylesheet" href="css/components/accordion.css">
   <link rel="stylesheet" href="css/components/forms.css">
   <link rel="stylesheet" href="css/pages/home.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -105,15 +114,28 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="hero__wordmark wordmark" aria-hidden="true">AZUREFIT</div>
-    <!-- Optional: a transparent PNG of the model. Drop it at this path; it stands in front of the wordmark. -->
-    <img class="hero__cutout" src="assets/images/hero/hero-cutout.png" alt="Model in an azure windbreaker standing in front of the AzureFit wordmark" width="900" height="1300" data-optional data-enter="2">
-    <div class="wrap hero__grid">
-      <h1 class="hero__title" id="hero-title" data-enter="1">Athleisure for the open air</h1>
-      <div class="hero__intro" data-enter="2">
-        <p>Soft-structured essentials cut for movement. Free shipping on orders over ₱2,500.</p>
-        <div class="hero__actions">
-          <a class="btn btn--light" href="products.html?sort=newest">Shop new arrivals <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></a>
-          <a class="btn btn--outline" href="#looks">Shop the looks</a>
+    <div class="wrap hero__body">
+      <div class="hero__grid">
+        <h1 class="hero__title" id="hero-title" data-enter="1">Athleisure for the open air</h1>
+        <div class="hero__intro" data-enter="2">
+          <p>Soft-structured essentials cut for movement. Rotate any piece in 3D, or explore the full studio lineup.</p>
+          <div class="hero__actions">
+            <a class="btn btn--light" href="products.html?sort=newest">Shop new arrivals <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></a>
+            <a class="btn btn--outline" href="#looks">Shop the looks</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__stage-wrap" data-hero-3d data-enter="2">
+        <div class="hero__stage" data-hero-stage role="img" aria-label="Interactive 3D garment model: Coastline Windbreaker. Drag horizontally to rotate.">
+          <img class="hero__stage-fallback" data-hero-fallback src="assets/images/cutouts/coastline-windbreaker.png" alt="Coastline Windbreaker floating over an azure studio glow" width="782" height="939" fetchpriority="high">
+          <p class="hero__stage-hint" aria-hidden="true">Drag to spin 360°</p>
+        </div>
+        <div class="hero__switcher" role="toolbar" aria-label="Featured 3D garments">
+          <button type="button" class="hero__pill" data-hero-piece="coastline-windbreaker" aria-pressed="true">Windbreaker</button>
+          <button type="button" class="hero__pill" data-hero-piece="mesh-jersey-26" aria-pressed="false">Jersey 26</button>
+          <button type="button" class="hero__pill" data-hero-piece="surf-club-tee" aria-pressed="false">Surf Tee</button>
+          <button type="button" class="hero__pill" data-hero-piece="sand-crop-mesh-set" aria-pressed="false">Mesh Set</button>
+          <button type="button" class="hero__studio-btn" data-hero-open-studio>3D Studio · .GLB</button>
         </div>
       </div>
     </div>
@@ -195,9 +217,16 @@
     </div>
   </section>
 
+<<<<<<< HEAD
   <section class="section" aria-labelledby="arrivals-title">
     <div class="wrap">
       <div class="section__head">
+=======
+  <section class="section arrivals" aria-labelledby="arrivals-title">
+    <img class="arrivals__photo" src="assets/images/banners/new-arrivals.png" alt="Floating lineup of AzureFit graphic tees and the number 26 mesh jersey against an azure glow" width="1600" height="900" loading="lazy" data-optional>
+    <div class="wrap arrivals__inner">
+      <div class="section__head arrivals__head">
+>>>>>>> duidonat/main
         <h2 id="arrivals-title">New arrivals</h2>
         <a class="link-draw" href="products.html?sort=newest">Shop all new</a>
       </div>
