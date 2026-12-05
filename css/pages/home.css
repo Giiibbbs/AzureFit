@@ -416,15 +416,74 @@
   .looks > li:first-child { grid-row: span 2; }
 }
 
-/* ---- Reviews ----------------------------------------------------------------- */
-.reviews {
+/* ---- Reviews (marquee) ----------------------------------------------------------------- */
+/* Two rows of review cards. Without JavaScript, or with reduced motion, each row is a
+   plain swipeable strip. js/marquee.js adds .is-live to scroll the rows sideways. */
+.marquee {
   display: grid;
+  gap: var(--grid-gap);
+  /* Cards fade out at both screen edges. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee__row {
+  overflow-x: auto;
+  padding-inline: var(--gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.marquee__lane { display: flex; width: max-content; }
+
+.marquee__group {
+  display: flex;
+  flex: none;
   gap: var(--grid-gap);
   list-style: none;
   padding: 0;
 }
 
-@media (min-width: 48rem) { .reviews { grid-template-columns: repeat(3, 1fr); } }
+.marquee__group .review {
+  flex: none;
+  width: clamp(17rem, 78vw, 24rem);
+  scroll-snap-align: start;
+}
+
+.marquee__toggle { min-height: 2.75rem; }
+
+/* Live: rows drift in opposite directions. Each group is at least a screen wide, so
+   moving the lane by half its width lands exactly on the clone and loops invisibly. */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee.is-live .marquee__row { overflow: hidden; padding-inline: 0; }
+
+.marquee.is-live .marquee__group {
+  min-width: 100vw;
+  justify-content: space-around;
+  padding-inline: calc(var(--grid-gap) / 2);
+}
+
+.marquee.is-live .marquee__lane {
+  animation: marquee-scroll var(--marquee-duration, 70s) linear infinite;
+}
+
+.marquee.is-live .marquee__row[data-reverse] .marquee__lane { animation-direction: reverse; }
+
+/* Paused by the button, by keyboard focus, or while a mouse rests on a row. */
+.marquee.is-paused .marquee__lane,
+.marquee.is-live .marquee__row:focus-within .marquee__lane { animation-play-state: paused; }
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee.is-live .marquee__row:hover .marquee__lane { animation-play-state: paused; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee.is-live .marquee__lane { animation: none; }
+}
 
 .review {
   display: flex;

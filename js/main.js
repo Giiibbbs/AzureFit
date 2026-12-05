@@ -13,6 +13,7 @@ import { initAccordions } from "./accordion.js";
 import { initForms } from "./form-validation.js";
 import { initReveal } from "./reveal.js";
 import { initHero3D } from "./hero3d.js";
+import { initMarquee } from "./marquee.js";
 
 initMediaFallback();
 initNav();
@@ -23,3 +24,4 @@ initReveal();
 initHero3D();
 initFeatured();
 initProductsPage();
+initMarquee();
