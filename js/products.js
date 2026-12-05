@@ -7,6 +7,8 @@
    ========================================================================== */
 
 import { addToCart, openCart } from "./cart.js";
+import { observeReveals } from "./reveal.js";
+import { open3DViewer } from "./viewer3d.js";
 import { esc, formatPHP, loadCatalog, mediaHTML, plural } from "./utils.js";
 
 /* ---- Card markup ---------------------------------------------------------------- */
@@ -26,7 +28,13 @@ export function cardHTML(product) {
   return `
     <li>
       <article class="product-card" data-id="${esc(product.id)}">
-        ${mediaHTML({ src: product.image, alt: product.imageAlt, tone: product.tone })}
+        <div class="product-card__media">
+          ${mediaHTML({ src: product.image, alt: product.imageAlt, tone: product.tone })}
+          <button type="button" class="product-card__3d" data-view-3d aria-label="View ${esc(product.name)} in 3D">
+            <svg class="icon product-card__3d-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 0v9m0 9v-9m0 0 8-4.5M12 12 4 7.5"/></svg>
+            <span>3D</span>
+          </button>
+        </div>
         <div class="product-card__body">
           <div class="product-card__top">
             <h3 class="product-card__name">${esc(product.name)}</h3>
@@ -43,9 +51,17 @@ export function cardHTML(product) {
     </li>`;
 }
 
-/** Clicking "Add to cart" inside any grid: needs a chosen size. */
-function bindAddToCart(grid) {
+/** Clicking "Add to cart" or "3D" inside any grid. */
+function bindAddToCart(grid, productsById) {
   grid.addEventListener("click", (e) => {
+    const viewBtn = e.target.closest("[data-view-3d]");
+    if (viewBtn) {
+      const card = viewBtn.closest(".product-card");
+      const product = productsById.get(card.dataset.id);
+      if (product) open3DViewer(product);
+      return;
+    }
+
     const btn = e.target.closest("[data-add]");
     if (!btn) return;
 
@@ -80,8 +96,10 @@ export async function initFeatured() {
   try {
     const { products } = await loadCatalog();
     const newest = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 4);
+    const byId = new Map(products.map((p) => [p.id, p]));
     grid.innerHTML = newest.map(cardHTML).join("");
-    bindAddToCart(grid);
+    observeReveals(grid, "li");
+    bindAddToCart(grid, byId);
   } catch (err) {
     console.error(err);
     grid.innerHTML = `<li>We could not load products right now. Please refresh the page.</li>`;
@@ -137,6 +155,7 @@ export async function initProductsPage() {
     if (SORTS[state.sort]) list = [...list].sort(SORTS[state.sort]);
 
     grid.innerHTML = list.map(cardHTML).join("");
+    observeReveals(grid, "li");
     emptyEl.hidden = list.length > 0;
 
     filtersEl.querySelectorAll(".filter").forEach((btn) => {
@@ -183,6 +202,7 @@ export async function initProductsPage() {
     update();
   });
 
-  bindAddToCart(grid);
+  const byId = new Map(data.products.map((p) => [p.id, p]));
+  bindAddToCart(grid, byId);
   update();
 }

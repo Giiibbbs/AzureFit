@@ -19,10 +19,19 @@
   <link rel="stylesheet" href="css/components/media.css">
   <link rel="stylesheet" href="css/components/mega-menu.css">
   <link rel="stylesheet" href="css/components/product-card.css">
+  <link rel="stylesheet" href="css/components/viewer3d.css">
   <link rel="stylesheet" href="css/components/cart-drawer.css">
   <link rel="stylesheet" href="css/components/accordion.css">
   <link rel="stylesheet" href="css/components/forms.css">
   <link rel="stylesheet" href="css/pages/home.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -104,17 +113,29 @@
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__glow" aria-hidden="true"></div>
-    <img class="hero__photo" src="assets/images/hero/hero-group.png" alt="Seven friends in AzureFit jackets, jerseys and tees gathered against an azure backdrop" width="1376" height="768" fetchpriority="high" data-optional>
     <div class="hero__wordmark wordmark" aria-hidden="true">AZUREFIT</div>
-    <!-- Optional: a transparent PNG of the model. Drop it at this path; it stands in front of the wordmark. -->
-    <img class="hero__cutout" src="assets/images/hero/hero-cutout.png" alt="Model in an azure windbreaker standing in front of the AzureFit wordmark" width="900" height="1300" data-optional data-enter="2">
-    <div class="wrap hero__grid">
-      <h1 class="hero__title" id="hero-title" data-enter="1">Athleisure for the open air</h1>
-      <div class="hero__intro" data-enter="2">
-        <p>Soft-structured essentials cut for movement. Free shipping on orders over ₱2,500.</p>
-        <div class="hero__actions">
-          <a class="btn btn--light" href="products.html?sort=newest">Shop new arrivals <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></a>
-          <a class="btn btn--outline" href="#looks">Shop the looks</a>
+    <div class="wrap hero__body">
+      <div class="hero__grid">
+        <h1 class="hero__title" id="hero-title" data-enter="1">Athleisure for the open air</h1>
+        <div class="hero__intro" data-enter="2">
+          <p>Soft-structured essentials cut for movement. Rotate any piece in 3D, or explore the full studio lineup.</p>
+          <div class="hero__actions">
+            <a class="btn btn--light" href="products.html?sort=newest">Shop new arrivals <svg class="icon " aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#arrow"></use></svg></a>
+            <a class="btn btn--outline" href="#looks">Shop the looks</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__stage-wrap" data-hero-3d data-enter="2">
+        <div class="hero__stage" data-hero-stage role="img" aria-label="Interactive 3D garment model: Coastline Windbreaker. Drag horizontally to rotate.">
+          <img class="hero__stage-fallback" data-hero-fallback src="assets/images/cutouts/coastline-windbreaker.png" alt="Coastline Windbreaker floating over an azure studio glow" width="782" height="939" fetchpriority="high">
+          <p class="hero__stage-hint" aria-hidden="true">Drag to spin 360°</p>
+        </div>
+        <div class="hero__switcher" role="toolbar" aria-label="Featured 3D garments">
+          <button type="button" class="hero__pill" data-hero-piece="coastline-windbreaker" aria-pressed="true">Windbreaker</button>
+          <button type="button" class="hero__pill" data-hero-piece="mesh-jersey-26" aria-pressed="false">Jersey 26</button>
+          <button type="button" class="hero__pill" data-hero-piece="surf-club-tee" aria-pressed="false">Surf Tee</button>
+          <button type="button" class="hero__pill" data-hero-piece="sand-crop-mesh-set" aria-pressed="false">Mesh Set</button>
+          <button type="button" class="hero__studio-btn" data-hero-open-studio>3D Studio · .GLB</button>
         </div>
       </div>
     </div>
@@ -197,7 +218,7 @@
   </section>
 
   <section class="section arrivals" aria-labelledby="arrivals-title">
-    <img class="arrivals__photo" src="assets/images/banners/new-arrivals.png" alt="Five friends in AzureFit tees and a mesh jersey standing side by side" width="1376" height="768" loading="lazy" data-optional>
+    <img class="arrivals__photo" src="assets/images/banners/new-arrivals.png" alt="Floating lineup of AzureFit graphic tees and the number 26 mesh jersey against an azure glow" width="1600" height="900" loading="lazy" data-optional>
     <div class="wrap arrivals__inner">
       <div class="section__head arrivals__head">
         <h2 id="arrivals-title">New arrivals</h2>
@@ -207,29 +228,67 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="reviews-title">
+  <section class="section reviews-section" aria-labelledby="reviews-title">
     <div class="wrap">
       <div class="section__head">
         <h2 id="reviews-title">What our customers say</h2>
+        <button type="button" class="btn btn--outline marquee__toggle" data-marquee-toggle aria-pressed="false" hidden>Pause</button>
       </div>
-      <!-- PLACEHOLDER REVIEWS: sample text for layout only. Replace with real customer reviews before launch. -->
-      <ul class="reviews">
-          <li class="review">
-            <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
-            <blockquote class="review__quote"><p>“The rib set holds its shape wash after wash, and it is soft enough to wear all day.”</p></blockquote>
-            <p class="review__author">Bea<span>Quezon City</span></p>
-          </li>
-          <li class="review">
-            <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
-            <blockquote class="review__quote"><p>“A windbreaker that packs small and does not rustle. I forgot I had it on during a coastal ride.”</p></blockquote>
-            <p class="review__author">Marco<span>Cebu City</span></p>
-          </li>
-          <li class="review">
-            <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
-            <blockquote class="review__quote"><p>“The size guide was spot on. The joggers taper nicely without feeling tight.”</p></blockquote>
-            <p class="review__author">Anya<span>Davao City</span></p>
-          </li>
-      </ul>
+    </div>
+    <!-- PLACEHOLDER REVIEWS: sample text for layout only. Replace with real customer reviews before launch. -->
+    <div class="marquee" data-marquee>
+      <div class="marquee__row" data-marquee-row tabindex="0" role="region" aria-label="Customer reviews, row 1">
+        <div class="marquee__lane">
+          <ul class="marquee__group" data-marquee-group>
+            <li class="review">
+              <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
+              <blockquote class="review__quote"><p>“The Azure Wave Tee is thick without feeling hot. Ten washes in and the print has not cracked.”</p></blockquote>
+              <p class="review__author">Bea Santos<span>Quezon City</span></p>
+            </li>
+            <li class="review">
+              <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
+              <blockquote class="review__quote"><p>“Wore the Surf Club Tee to a beach cleanup. Boxy fit, dries fast, and I got three compliments.”</p></blockquote>
+              <p class="review__author">Marco Dela Cruz<span>Cebu City</span></p>
+            </li>
+            <li class="review">
+              <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
+              <blockquote class="review__quote"><p>“The sizing was spot on. I went one size up for the oversized look and it hangs exactly right.”</p></blockquote>
+              <p class="review__author">Anya Reyes<span>Davao City</span></p>
+            </li>
+            <li class="review">
+              <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
+              <blockquote class="review__quote"><p>“The Lipa to MNL Tee gets noticed. The print feels like part of the fabric, not a sticker on top.”</p></blockquote>
+              <p class="review__author">Jasper Villanueva<span>Lipa City</span></p>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="marquee__row" data-marquee-row data-reverse tabindex="0" role="region" aria-label="Customer reviews, row 2">
+        <div class="marquee__lane">
+          <ul class="marquee__group" data-marquee-group>
+            <li class="review">
+              <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
+              <blockquote class="review__quote"><p>“The Mesh Jersey 26 is lighter than it looks. Good for pickup games and for the commute.”</p></blockquote>
+              <p class="review__author">Kiara Mendoza<span>Makati</span></p>
+            </li>
+            <li class="review">
+              <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
+              <blockquote class="review__quote"><p>“The jeepney print on the City Walking Tee is the best I have seen on a local brand. The black stays black.”</p></blockquote>
+              <p class="review__author">Paolo Bautista<span>Pasig</span></p>
+            </li>
+            <li class="review">
+              <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
+              <blockquote class="review__quote"><p>“Arrived well packed, and the Sand Wave Tee matches the color in the photos. Soft from the first wear.”</p></blockquote>
+              <p class="review__author">Trisha Aquino<span>Iloilo City</span></p>
+            </li>
+            <li class="review">
+              <div class="review__stars" role="img" aria-label="5 out of 5 stars"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="assets/icons/sprite.svg#star"></use></svg></div>
+              <blockquote class="review__quote"><p>“The back print on the Azure Club Tee is crisp and the navy is deep, not washed out.”</p></blockquote>
+              <p class="review__author">Migs Ramos<span>Cavite</span></p>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 

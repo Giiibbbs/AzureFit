@@ -53,6 +53,11 @@ export function addToCart(id, size) {
   else items.push({ id, size, qty: 1 });
   view = "cart";
   commit();
+  document.querySelectorAll("[data-cart-count]").forEach((el) => {
+    el.classList.remove("is-pop");
+    void el.offsetWidth; // restart pop animation on repeated adds
+    el.classList.add("is-pop");
+  });
   const product = catalog.get(id);
   if (product) announce(`${product.name}, size ${size}, added to your cart.`);
 }
